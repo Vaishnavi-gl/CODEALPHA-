@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SocialConnect - Home</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🌐 SocialConnect
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="login.html" id="loginLink">
+            Login
+        </a>
+
+        <a href="register.html" id="registerLink">
+            Register
+        </a>
+
+        <span id="welcomeUser"></span>
+
+        <a href="#" id="logoutLink" onclick="logoutUser(); return false;">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <h1>
+                Welcome to SocialConnect 👋
+            </h1>
+
+            <p>
+                Connect with people, share your thoughts,
+                and interact with your friends.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             CREATE POST
+        ========================== -->
+
+        <section class="create-post">
+
+            <h2>
+                Create a Post 📝
+            </h2>
+
+            <textarea
+                id="postContent"
+                placeholder="What's on your mind?"
+            ></textarea>
+
+            <button onclick="createPost()">
+                Post
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             POSTS
+        ========================== -->
+
+        <section>
+<h2>Latest Posts</h2>
+
+<div id="postsContainer">
+
+    <div class="post-card">
+
+        <h3>Welcome to SocialConnect!</h3>
+
+        <p>
+            This is your first social media platform.
+        </p>
+
+        <button>
+            ❤️ Like
+        </button>
+
+        <button>
+            💬 Comment
+        </button>
+
+    </div>
+
+</div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

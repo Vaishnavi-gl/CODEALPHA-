@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CloudCart - My Orders</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #111;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background: #111827;
+    color: white;
+
+    padding: 20px 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+
+    width: 90%;
+    max-width: 1000px;
+
+    margin: 40px auto;
+}
+
+.container h1 {
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   ORDER CARD
+========================= */
+
+.order {
+
+    background: white;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+    min-height: 210px;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   PRODUCT IMAGE
+========================= */
+
+.order img {
+
+    width: 160px;
+
+    height: 160px;
+
+    object-fit: contain;
+
+    background: #f8f8f8;
+
+    border-radius: 10px;
+
+    float: right;
+
+    margin-left: 25px;
+}
+
+
+/* =========================
+   PRODUCT NAME
+========================= */
+
+.order h2 {
+
+    margin-top: 0;
+
+    font-size: 24px;
+}
+
+
+/* =========================
+   PRICE
+========================= */
+
+.price {
+
+    color: #1769ff;
+
+    font-size: 22px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+
+    display: inline-block;
+
+    color: #16a34a;
+
+    font-weight: bold;
+
+    background: #dcfce7;
+
+    padding: 8px 14px;
+
+    border-radius: 20px;
+}
+
+
+/* =========================
+   EMPTY ORDERS
+========================= */
+
+.empty {
+
+    background: white;
+
+    padding: 60px;
+
+    text-align: center;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.empty a {
+
+    display: inline-block;
+
+    margin-top: 15px;
+
+    background: #1769ff;
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 12px 25px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 700px) {
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding: 20px;
+    }
+
+    nav {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 15px;
+    }
+
+    .container {
+
+        width: 94%;
+
+        margin: 25px auto;
+    }
+
+    .order {
+
+        padding: 20px;
+
+        text-align: center;
+    }
+
+    .order img {
+
+        float: none;
+
+        display: block;
+
+        width: 180px;
+
+        height: 180px;
+
+        margin: 0 auto 20px;
+    }
+
+    .order h2 {
+
+        font-size: 20px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width: 400px) {
+
+    .logo {
+
+        font-size: 25px;
+    }
+
+    nav a {
+
+        font-size: 14px;
+    }
+
+    .order img {
+
+        width: 150px;
+
+        height: 150px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🛒 CloudCart
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="products.html">
+            Products
+        </a>
+
+        <a href="cart.html">
+            Cart
+        </a>
+
+        <a href="my-orders.html">
+            My Orders
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =========================
+     ORDERS
+========================= -->
+
+<div class="container">
+
+   <h1>My Orders 📦</h1>
+
+<button onclick="clearAllOrders()" class="clear-btn">
+    Clear All Orders
+</button>
+
+<div id="orders"></div>
+
+
+<script>
+
+const ordersDiv = document.getElementById("orders");
+
+const orders =
+    JSON.parse(localStorage.getItem("orders")) || [];
+
+if (orders.length === 0) {
+
+    ordersDiv.innerHTML = `
+
+        <div class="empty">
+
+            <h2>No Orders Yet 📦</h2>
+
+            <p>You haven't placed any orders.</p>
+
+            <a href="products.html">
+                Start Shopping
+            </a>
+
+        </div>
+
+    `;
+
+} else {
+
+    ordersDiv.innerHTML = orders
+        .slice()
+        .reverse()
+        .map(function(order) {
+
+            const product = order.product || {};
+
+            const productImage =
+                Array.isArray(product.image)
+                    ? product.image[0]
+                    : product.image;
+
+            return `
+
+                <div class="order">
+
+                    ${
+                        productImage
+                        ? `
+                            <img
+                                src="${productImage}"
+                                alt="${product.name || "Product"}"
+                            >
+                          `
+                        : ""
+                    }
+
+                    <h2>
+                        ${product.name || "Product"}
+                    </h2>
+
+                    <p>
+                        Order ID:
+                        <strong>
+                            ${order.id || "N/A"}
+                        </strong>
+                    </p>
+
+                    <p>
+                        Order Date:
+                        ${order.date || "N/A"}
+                    </p>
+
+                    <p>
+                        Category:
+                        ${product.category || "N/A"}
+                    </p>
+
+                    <p>
+                        Delivery Address:
+                        ${order.address || "N/A"},
+                        ${order.city || "N/A"}
+                        -
+                        ${order.pincode || "N/A"}
+                    </p>
+
+                    <p>
+                        Mobile:
+                        ${order.phone || "N/A"}
+                    </p>
+
+                    <p>
+                        Payment:
+                        ${order.payment || "N/A"}
+                    </p>
+
+                    <p class="price">
+                        ₹${Number(product.price || 0)
+                            .toLocaleString("en-IN")}
+                    </p>
+
+                    <p class="status">
+                        Order Placed ✅
+                    </p>
+
+                </div>
+
+            `;
+
+        })
+        .join("");
+
+}
+
+
+function clearAllOrders() {
+
+    localStorage.removeItem("orders");
+
+    document.getElementById("orders").innerHTML = `
+
+        <div class="empty">
+
+            <h2>No Orders Yet 📦</h2>
+
+            <p>You haven't placed any orders.</p>
+
+            <a href="products.html">
+                Start Shopping
+            </a>
+
+        </div>
+
+    `;
+}
+
+</script>
+</body>
+</html>

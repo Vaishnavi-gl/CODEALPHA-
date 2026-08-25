@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudCart - Products</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    color:#111;
+}
+
+.navbar{
+    background:#111827;
+    color:white;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:17px;
+}
+
+nav a:hover{
+    color:#60a5fa;
+}
+
+.header{
+    text-align:center;
+    padding:45px 20px 25px;
+}
+
+.header h1{
+    font-size:40px;
+    margin:0;
+}
+
+.header p{
+    color:#666;
+    font-size:18px;
+}
+
+.grid{
+    width:90%;
+    max-width:1400px;
+    margin:30px auto 60px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:18px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    background:#f8f8f8;
+    border-radius:10px;
+}
+
+.card h3{
+    font-size:20px;
+}
+
+.price{
+    color:#1769ff;
+    font-size:22px;
+    font-weight:bold;
+}
+
+button{
+    border:none;
+    background:#1769ff;
+    color:white;
+    padding:12px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0056d6;
+}
+
+@media(max-width:1000px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">🛒 CloudCart</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="wishlist.html">❤️ Wishlist</a>
+<a href="my-orders.html">My Orders</a>
+<a href="login.html">Login</a>
+
+</nav>
+
+</header>
+
+<div class="header">
+<h1>All Products</h1>
+<p>Choose your favorite product</p>
+</div>
+
+<div class="grid" id="productsGrid"></div>
+
+<script>
+
+const products = [
+
+/* =========================
+   MOBILES
+========================= */
+
+{
+    id:"iphone16",
+    name:"iPhone 16",
+    category:"Mobiles",
+    price:79999,
+    image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"samsung-s25",
+    name:"Samsung Galaxy S25",
+    category:"Mobiles",
+    price:74999,
+    image:"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"oneplus13",
+    name:"OnePlus 13",
+    category:"Mobiles",
+    price:69999,
+    image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"pixel9",
+    name:"Google Pixel 9",
+    category:"Mobiles",
+    price:64999,
+    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+},
+
+/* =========================
+   10 NEW MOBILES
+========================= */
+
+{
+    id:"iphone15",
+    name:"iPhone 15",
+    category:"Mobiles",
+    price:69999,
+    image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"samsung-s24",
+    name:"Samsung Galaxy S24",
+    category:"Mobiles",
+    price:64999,
+    image:"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"oneplus-12",
+    name:"OnePlus 12",
+    category:"Mobiles",
+    price:59999,
+    image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"pixel-8",
+    name:"Google Pixel 8",
+    category:"Mobiles",
+    price:54999,
+    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"xiaomi-13-pro",
+    name:"Xiaomi 13 Pro",
+    category:"Mobiles",
+    price:57999,
+    image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"vivo-x100",
+    name:"Vivo X100",
+    category:"Mobiles",
+    price:59999,
+    image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"nothing-phone-2",
+    name:"Nothing Phone 2",
+    category:"Mobiles",
+    price:44999,
+    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"motorola-edge-50",
+    name:"Motorola Edge 50",
+    category:"Mobiles",
+    price:39999,
+    image:"https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"realme-12-pro",
+    name:"Realme 12 Pro",
+    category:"Mobiles",
+    price:29999,
+    image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"oppo-reno-12",
+    name:"OPPO Reno 12",
+    category:"Mobiles",
+    price:32999,
+    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+},
+
+/* =========================
+   LAPTOPS
+========================= */
+
+{
+    id:"hp-pavilion",
+    name:"HP Pavilion Laptop",
+    category:"Laptops",
+    price:54999,
+    image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"hp-victus",
+    name:"HP Victus Gaming Laptop",
+    category:"Laptops",
+    price:74999,
+    image:"https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"dell-inspiron",
+    name:"Dell Inspiron",
+    category:"Laptops",
+    price:62999,
+    image:"https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"asus-tuf",
+    name:"ASUS TUF Gaming Laptop",
+    category:"Laptops",
+    price:84999,
+    image:"https://images.unsplash.com/photo-1593642702749-b7d2a804fbcf?auto=format&fit=crop&w=800&q=80"
+},
+
+/* =========================
+   HEADPHONES
+========================= */
+{
+    id: "sennheiser-momentum-4",
+    name: "Sennheiser Momentum 4",
+    category: "Headphones",
+    price: 29999,
+    image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "skullcandy-crusher",
+    name: "Skullcandy Crusher Evo",
+    category: "Headphones",
+    price: 13999,
+    image: "https://images.unsplash.com/photo-1577174881658-0f30ed549adc?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "bose",
+    name: "Bose QuietComfort Ultra",
+    category: "Headphones",
+    price: 34999,
+    image: "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "soundcore",
+    name: "Soundcore Life Q30",
+    category: "Headphones",
+    price: 7999,
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+},
+
+
+
+
+/* =========================
+   WATCHES
+========================= */
+
+{
+    id:"apple-watch-series-10",
+    name:"Apple Watch Series 10",
+    category:"Watches",
+    price:46999,
+    image:"https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"samsung-galaxy-watch-7",
+    name:"Samsung Galaxy Watch 7",
+    category:"Watches",
+    price:29999,
+    image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"pixel-watch-3",
+    name:"Google Pixel Watch 3",
+    category:"Watches",
+    price:39999,
+    image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"noise-colorfit-pro-6",
+    name:"Noise ColorFit Pro 6",
+    category:"Watches",
+    price:7999,
+    image:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+},
+
+/* =========================
+   CAMERAS
+========================= */
+
+{
+    id:"canon-eos-r6",
+    name:"Canon EOS R6 Mark II",
+    category:"Cameras",
+    price:189999,
+    image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"nikon-z6ii",
+    name:"Nikon Z6 II",
+    category:"Cameras",
+    price:159999,
+    image:"https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"fujifilm-x-t5",
+    name:"Fujifilm X-T5",
+    category:"Cameras",
+    price:139999,
+    image:"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id:"gopro-hero13",
+    name:"GoPro HERO13 Black",
+    category:"Cameras",
+    price:44999,
+    image:"https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&w=800&q=80"
+}
+
+];
+
+
+/* =========================
+   DISPLAY PRODUCTS
+========================= */
+
+const grid = document.getElementById("productsGrid");
+
+grid.innerHTML = products.map(product => `
+
+<div class="card">
+
+    <img
+        src="${product.image}"
+        alt="${product.name}"
+    >
+
+    <h3>${product.name}</h3>
+
+    <p>${product.category}</p>
+
+    <p class="price">
+        ₹${product.price.toLocaleString("en-IN")}
+    </p>
+
+    <button onclick="viewProduct('${product.id}')">
+        View Product
+    </button>
+
+</div>
+
+`).join("");
+
+
+/* =========================
+   OPEN PRODUCT
+========================= */
+
+function viewProduct(id){
+
+    window.location.href =
+        "product.html?id=" + id;
+
+}
+
+</script>
+
+</body>
+</html>

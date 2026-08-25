@@ -1,0 +1,1218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudCart</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ===== GENERAL ===== */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #111827;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: #111827;
+            color: white;
+            padding: 18px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        /* ===== SEARCH ===== */
+        .search-box {
+            display: flex;
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            outline: none;
+            border-radius: 8px 0 0 8px;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 0 18px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .search-box button:hover {
+            background: #1d4ed8;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            width: 90%;
+            max-width: 1400px;
+            margin: 40px auto;
+            min-height: 420px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: linear-gradient(135deg, #111827, #2563eb);
+            border-radius: 25px;
+            overflow: hidden;
+
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .hero-text {
+            width: 50%;
+            padding: 50px;
+            color: white;
+        }
+
+        .hero-text h2 {
+            font-size: 48px;
+            margin: 0 0 20px;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #dbeafe;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+
+            background: white;
+            color: #2563eb;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero-image {
+            width: 50%;
+            height: 420px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories {
+            width: 90%;
+            max-width: 1400px;
+            margin: 70px auto;
+            text-align: center;
+        }
+
+        .categories h2 {
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            text-decoration: none;
+            color: #111827;
+
+            padding: 35px 20px;
+            border-radius: 18px;
+
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            font-size: 55px;
+        }
+
+        .category-card span:last-child {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 80px;
+            padding: 25px;
+            text-align: center;
+            background: #111827;
+            color: #cbd5e1;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+
+            header {
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-text {
+                width: 100%;
+                text-align: center;
+                padding: 40px 25px;
+            }
+
+            .hero-text h2 {
+                font-size: 36px;
+            }
+
+            .hero-image {
+                width: 100%;
+                height: 300px;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px 20px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .search-box {
+                order: 3;
+                width: 100%;
+            }
+
+            .hero {
+                width: 94%;
+            }
+
+            .hero-text h2 {
+                font-size: 30px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+            }
+
+            .categories {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        🛒 <span>CloudCart</span>
+    </div>
+<div class="search-box">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search products..."
+        onkeydown="handleSearchKey(event)"
+    >
+
+    <button onclick="performSearch()">🔍</button>
+</div>
+    
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="products.html">Products</a>
+
+        <a href="cart.html">Cart</a>
+
+        <a href="login.html">Login</a>
+
+        <a href="register.html">Register</a>
+
+        <a href="my-orders.html">My Orders</a>
+
+        <a href="wishlist.html">❤️Wishlist</a>
+
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <p class="hero-small">
+                WELCOME TO CLOUDCART
+            </p>
+
+            <h1>
+                POWERED<br>
+                ELECTRONICS<br>
+                FOR YOUR LIFE
+            </h1>
+
+            <p class="hero-description">
+                Discover the latest technology, powerful devices
+                and smart accessories — all in one place.
+            </p>
+
+            <button
+                class="hero-btn"
+                onclick="window.location.href='products.html'">
+
+                Shop Now →
+
+            </button>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="hero-circle"></div>
+
+            <img
+                src="images/hero.jpg"
+                alt="CloudCart Electronics">
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="trending-section">
+
+```
+<div class="trending-heading">
+    <div>
+        <span class="trending-label">🔥 TRENDING NOW</span>
+        <h2>Trending Products</h2>
+        <p>Popular electronics that everyone is loving.</p>
+    </div>
+
+    <a href="products.html" class="view-all-btn">
+        View All Products →
+    </a>
+</div>
+
+
+<div class="trending-grid">
+
+    <!-- PRODUCT 1 -->
+    <div class="product-card">
+<button
+    class="wishlist-btn"
+    data-product-id="iphone"
+    onclick="toggleWishlist({
+        id: 'iphone',
+        name: 'Premium Smartphone',
+        price: 24999,
+        image: 'images/mobile.jpg',
+        category: 'Mobile'
+    })">
+    ♡
+</button>
+        <div class="product-image">
+            <span class="product-badge">BEST SELLER</span>
+
+            <img src="images/mobile.jpg" alt="Smartphone">
+
+        </div>
+
+        <div class="product-info">
+
+            <span class="product-category">
+                MOBILE
+            </span>
+
+            <h3>Premium Smartphone</h3>
+
+            <p class="product-description">
+                Powerful performance with a stunning display.
+            </p>
+
+            <div class="product-bottom">
+
+                <div>
+                    <span class="old-price">₹29,999</span>
+                    <strong>₹24,999</strong>
+                </div>
+
+                <button
+                    onclick="window.location.href='category.html?category=mobiles'">
+                    View →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+<!-- PRODUCT 2 -->
+<div class="product-card">
+
+    <!-- ❤️ WISHLIST BUTTON -->
+    <button
+        class="wishlist-btn"
+        data-product-id="iphone17"
+        onclick="toggleWishlist({
+            id: 'iphone17',
+            name: 'Premium Smartphone',
+            price: 24999,
+            image: 'image/iphone.jpg',
+            category: 'Mobile'
+        })">
+        ♡
+    </button>
+
+    <div class="product-image">
+
+        <span class="product-badge">BEST SELLER</span>
+
+        <img
+            src="images/iphone.jpg"
+            alt="Premium Smartphone">
+
+    </div>
+
+    <div class="product-info">
+
+        <span class="product-category">
+            MOBILE
+        </span>
+
+        <h3>
+            Premium Smartphone
+        </h3>
+
+        <p class="product-description">
+            Powerful performance with a stunning display.
+        </p>
+
+        <div class="product-bottom">
+
+            <div>
+                <span class="old-price">₹29,999</span>
+                <strong>₹24,999</strong>
+            </div>
+
+            <button
+                onclick="window.location.href='category.html?category=mobiles'">
+                View →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+  
+<!-- PRODUCT 3 - HEADPHONES -->
+<div class="product-card">
+
+    <button
+        class="wishlist-btn"
+        data-product-id="headphones"
+        onclick="toggleWishlist({
+            id: 'headphones',
+            name: 'Wireless Headphones',
+            price: 4999,
+            image: 'images/headphone.jpg',
+            category: 'Headphones'
+        })">
+        ♡
+    </button>
+        <div class="product-image">
+
+            <span class="product-badge">HOT</span>
+
+            <img src="images/headphone.jpg" alt="Wireless Headphones">
+        </div>
+
+        <div class="product-info">
+
+            <span class="product-category">HEADPHONES</span>
+
+            <h3>Wireless Headphones</h3>
+
+            <p class="product-description">
+                Immersive sound with comfortable wireless design.
+            </p>
+
+            <div class="product-bottom">
+
+                <div>
+                    <span class="old-price">₹6,999</span>
+                    <strong>₹4,999</strong>
+                </div>
+
+                <button onclick="window.location.href='category.html?category=headphones'">
+                    View →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+   
+        <!-- PRODUCT 4 - MOBILE -->
+<div class="product-card">
+
+    <button
+        class="wishlist-btn"
+        data-product-id="latestphone"
+        onclick="toggleWishlist({
+            id: 'latestphone',
+            name: 'Latest Smartphone',
+            price: 34999,
+            image: 'images/laptop.jpg',
+            category: 'Mobile'
+        })">
+        ♡
+    </button>
+
+        <div class="product-image">
+
+            <span class="product-badge">NEW</span>
+
+            <img src="images/laptop.jpg" alt="Latest Laptop">
+        </div>
+
+        <div class="product-info">
+
+            <span class="product-category">MOBILE</span>
+
+            <h3>Latest Smartphone</h3>
+
+            <p class="product-description">
+                Stylish design with powerful performance and camera.
+            </p>
+
+            <div class="product-bottom">
+
+                <div>
+                    <span class="old-price">₹39,999</span>
+                    <strong>₹34,999</strong>
+                </div>
+
+                <button onclick="window.location.href='category.html?category=mobiles'">
+                    View →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ================= PROMO ADS ================= -->
+
+<section class="promo-section">
+
+    <div class="promo-card promo-blue">
+        <div>
+            <span class="promo-small">LIMITED OFFER</span>
+            <h2>Upgrade Your<br>Technology</h2>
+            <p>Discover amazing deals on your favorite electronics.</p>
+
+            <button onclick="window.location.href='category.html?category=laptops'">
+    Shop Deals →
+</button>
+        </div>
+
+        <div class="promo-icon">⚡</div>
+    </div>
+
+
+    <div class="promo-card promo-dark">
+        <div>
+            <span class="promo-small">SPECIAL DEAL</span>
+            <h2>Smart Tech<br>For Less</h2>
+            <p>Great products. Better prices. Every day.</p>
+
+           <button onclick="window.location.href='category.html?category=mobiles'">
+    Explore Now →
+</button>
+        </div>
+
+        <div class="promo-icon">🛍️</div>
+    </div>
+
+</section>
+
+
+
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="categories">
+
+    <h2>Shop by Category</h2>
+
+    <div class="category-grid">
+
+        <!-- MOBILES -->
+
+        <a
+            href="category.html?category=mobiles"
+            class="category-card">
+
+            <span class="category-icon">📱</span>
+
+            <span>Mobiles</span>
+
+        </a>
+
+
+        <!-- LAPTOPS -->
+
+        <a
+            href="category.html?category=laptops"
+            class="category-card">
+
+            <span class="category-icon">💻</span>
+
+            <span>Laptops</span>
+
+        </a>
+
+
+        <!-- HEADPHONES -->
+
+        <a
+            href="category.html?category=headphones"
+            class="category-card">
+
+            <span class="category-icon">🎧</span>
+
+            <span>Headphones</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 CloudCart | All Rights Reserved
+    </p>
+
+</footer>
+<script>
+function performSearch() {
+
+    const searchInput = document.getElementById("searchInput");
+
+    const searchText = searchInput.value.trim();
+
+    if (searchText === "") {
+        alert("Please enter a product name to search.");
+        return;
+    }
+
+    window.location.href =
+        "products.html?search=" + encodeURIComponent(searchText);
+}
+
+
+function handleSearchKey(event) {
+
+    if (event.key === "Enter") {
+        performSearch();
+    }
+
+}
+</script>
+
+<script src="js/script.js"></script>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
+```
+
+
+
+<style>
+    /* ===== FINAL HERO SIZE FIX ===== */
+
+.hero {
+    width: 98%;
+    max-width: none;
+
+    height: 360px;
+    min-height: 360px;
+
+    margin: 20px auto;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    background: linear-gradient(135deg, #111827, #2563eb);
+}
+
+.hero-content {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-text {
+    width: 50%;
+    padding: 30px 45px;
+    color: white;
+}
+
+.hero-small {
+    font-size: 13px !important;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 0 0 12px !important;
+}
+
+.hero-text h1 {
+    font-size: 30px !important;
+    line-height: 1.05 !important;
+    margin: 0 0 12px !important;
+}
+
+.hero-description {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    margin: 0 0 12px !important;
+    color: #dbeafe;
+}
+
+.hero-btn {
+    margin-top: 5px !important;
+    padding: 11px 22px;
+
+    background: white;
+    color: #2563eb;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.hero-visual {
+    width: 48%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.hero-visual img {
+    width: 82%;
+    height: 280px;
+
+    object-fit: cover;
+    border-radius: 20px;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================
+   PROMO CARDS
+========================================= */
+
+.promo-section {
+    width: 98%;
+    max-width: none;
+
+    margin: 12px auto 30px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+}
+
+
+/* PROMO CARD */
+
+.promo-card {
+    min-height: 170px;
+
+    padding: 28px 35px;
+
+    border-radius: 20px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: white;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+
+/* BLUE CARD */
+
+.promo-blue {
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+}
+
+
+/* DARK CARD */
+
+.promo-dark {
+    background: linear-gradient(135deg, #111827, #293548);
+}
+
+
+/* SMALL LABEL */
+
+.promo-small {
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    opacity: 0.9;
+}
+
+
+/* TITLE */
+
+.promo-card h2 {
+    font-size: 25px;
+
+    line-height: 1.15;
+
+    margin: 8px 0;
+}
+
+
+/* DESCRIPTION */
+
+.promo-card p {
+    font-size: 14px;
+
+    margin: 0 0 14px;
+
+    color: #e5e7eb;
+}
+
+
+/* BUTTON */
+
+.promo-card button {
+    padding: 10px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #2563eb;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.promo-card button:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+
+/* ICON */
+
+.promo-icon {
+    font-size: 50px;
+
+    margin-left: 20px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .promo-section {
+        width: 94%;
+
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+}
+/* =========================================
+   SHOP BY CATEGORY - MOVE UP
+========================================= */
+
+.categories {
+    width: 98%;
+    max-width: none;
+
+    margin: 25px auto 50px;
+}
+
+.categories h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+
+    font-size: 30px;
+}
+
+
+/* =========================================
+   TRENDING PRODUCTS
+========================================= */
+
+.trending-section {
+    width: 98%;
+    max-width: none;
+    margin: 35px auto 60px;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.trending-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.trending-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #2563eb;
+}
+
+.trending-heading h2 {
+    margin: 5px 0 5px;
+    font-size: 30px;
+    color: #111827;
+}
+
+.trending-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================
+   VIEW ALL BUTTON
+========================================= */
+
+.view-all-btn {
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.view-all-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.trending-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.product-card {
+    position: relative;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+    border: 1px solid #e5e7eb;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.13);
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.product-image {
+    height: 190px;
+    background: #f1f5f9;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+/* =========================================
+   PRODUCT BADGE
+========================================= */
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    background: #2563eb;
+    color: white;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   PRODUCT INFO
+========================================= */
+
+.product-info {
+    padding: 18px;
+}
+
+.product-category {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #2563eb;
+}
+
+.product-info h3 {
+    margin: 7px 0 5px;
+    font-size: 18px;
+    color: #111827;
+}
+
+.product-description {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #64748b;
+    margin: 0 0 15px;
+}
+
+/* =========================================
+   PRICE + BUTTON
+========================================= */
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.old-price {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    text-decoration: line-through;
+}
+
+.product-bottom strong {
+    display: block;
+    color: #111827;
+    font-size: 18px;
+}
+
+.product-bottom button {
+    border: none;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-bottom button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+    .trending-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .trending-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .trending-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>

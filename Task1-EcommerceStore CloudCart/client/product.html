@@ -1,0 +1,3463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details - CloudCart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .cart-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-button:hover {
+            background: #1d4ed8;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .back-button {
+            border: none;
+            background: none;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* =========================
+           IMAGE SECTION
+        ========================= */
+
+        .image-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-image {
+            width: 100%;
+            max-width: 500px;
+            height: 480px;
+            object-fit: contain;
+            border-radius: 15px;
+            background: #f8fafc;
+        }
+
+        .thumbnail-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+
+        .thumbnail.active {
+            border-color: #2563eb;
+        }
+
+        /* =========================
+           DETAILS
+        ========================= */
+
+        .category {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .rating {
+            color: #f59e0b;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .price {
+            color: #111827;
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .features-title {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features li {
+            padding: 9px 0;
+            color: #475569;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: #16a34a;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* =========================
+           QUANTITY
+        ========================= */
+
+        .quantity-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .quantity-box button {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .quantity-box button:hover {
+            background: #f1f5f9;
+        }
+
+        #quantity {
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        /* =========================
+           ACTION BUTTONS
+        ========================= */
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .add-cart,
+        .buy-now {
+            border: none;
+            padding: 15px 25px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .add-cart {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .add-cart:hover {
+            background: #bae6fd;
+        }
+
+        .buy-now {
+            background: #2563eb;
+            color: white;
+        }
+
+        .buy-now:hover {
+            background: #1d4ed8;
+        }
+
+        /* =========================
+           MESSAGE
+        ========================= */
+
+        .message {
+            display: none;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .message.success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        /* =========================
+           LOADING
+        ========================= */
+
+        .loading {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .loading h2 {
+            margin-bottom: 10px;
+        }
+
+        .loading p {
+            color: #64748b;
+        }
+
+        .error-box {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .error-box h2 {
+            color: #dc2626;
+            margin-bottom: 15px;
+        }
+
+        .error-box button {
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           CHECKOUT
+        ========================= */
+
+        #checkoutSection {
+            display: none;
+        }
+
+        .checkout-card {
+            background: white;
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .checkout-title {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .checkout-subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .order-summary {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .summary-total {
+            border-top: 1px solid #cbd5e1;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .place-order {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .place-order:hover {
+            background: #15803d;
+        }
+
+        /* =========================
+           SUCCESS
+        ========================= */
+
+        #successSection {
+            display: none;
+        }
+
+        .success-card {
+            background: white;
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 42px;
+        }
+
+        .success-card h1 {
+            margin-bottom: 15px;
+            color: #166534;
+        }
+
+        .success-card p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .order-number {
+            font-weight: bold;
+            color: #111827 !important;
+            margin: 20px 0;
+        }
+
+        .home-button {
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* =========================
+           CART POPUP
+        ========================= */
+
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+        }
+
+        .cart-overlay.show {
+            display: block;
+        }
+
+        .cart-panel {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 420px;
+            max-width: 95%;
+            height: 100%;
+            background: white;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .close-cart {
+            border: none;
+            background: #f1f5f9;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cart-item img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .cart-item-price {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .checkout-cart-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .product-card {
+                grid-template-columns: 1fr;
+                padding: 25px;
+            }
+
+            .product-name {
+                font-size: 30px;
+            }
+
+            .main-image {
+                height: 350px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            nav {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 15px 4%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            nav a {
+                display: none;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .product-card {
+                padding: 18px;
+            }
+
+            .price {
+                font-size: 28px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .add-cart,
+            .buy-now {
+                width: 100%;
+            }
+
+            .checkout-card,
+            .success-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo" onclick="goHome()">
+        Cloud<span>Cart</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+
+        <button class="cart-button" onclick="openCart()">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+    </nav>
+
+</header>
+
+
+<!-- =========================================
+     PRODUCT SECTION
+========================================= -->
+
+<main class="container" id="productSection">
+
+    <button class="back-button" onclick="goBack()">
+        ← Back to Products
+    </button>
+
+    <div id="productContainer">
+
+        <div class="loading">
+            <h2>Loading product...</h2>
+            <p>Please wait...</p>
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- =========================================
+     CHECKOUT SECTION
+========================================= -->
+
+<main class="container" id="checkoutSection">
+
+    <div class="checkout-card">
+
+        <h1 class="checkout-title">
+            Checkout
+        </h1>
+
+        <p class="checkout-subtitle">
+            Enter your delivery details to place your order.
+        </p>
+
+        <div class="order-summary">
+
+            <h3>Order Summary</h3>
+
+            <div class="summary-row">
+                <span id="summaryProduct">
+                    Product
+                </span>
+
+                <span id="summaryQuantity">
+                    x1
+                </span>
+            </div>
+
+            <div class="summary-row">
+                <span>Price</span>
+
+                <span id="summaryPrice">
+                    ₹0
+                </span>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery</span>
+
+                <span>FREE</span>
+            </div>
+
+            <div class="summary-row summary-total">
+                <span>Total</span>
+
+                <span id="summaryTotal">
+                    ₹0
+                </span>
+            </div>
+
+        </div>
+
+
+        <form id="checkoutForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="customerName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        required
+                        placeholder="Enter your full name"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="customerPhone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        required
+                        placeholder="Enter your phone number"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="customerEmail">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        required
+                        placeholder="Enter your email"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="paymentMethod">
+                        Payment Method
+                    </label>
+
+                    <select id="paymentMethod" required>
+
+                        <option value="">
+                            Select payment method
+                        </option>
+
+                        <option value="Cash on Delivery">
+                            Cash on Delivery
+                        </option>
+
+                        <option value="UPI">
+                            UPI
+                        </option>
+
+                        <option value="Card">
+                            Credit / Debit Card
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label for="address">
+                        Delivery Address
+                    </label>
+
+                    <textarea
+                        id="address"
+                        required
+                        placeholder="Enter your complete delivery address"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="city">
+                        City
+                    </label>
+
+                    <input
+                        type="text"
+                        id="city"
+                        required
+                        placeholder="Enter city"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="pincode">
+                        PIN Code
+                    </label>
+
+                    <input
+                        type="text"
+                        id="pincode"
+                        required
+                        maxlength="6"
+                        placeholder="Enter PIN code"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="place-order"
+            >
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<!-- =========================================
+     SUCCESS SECTION
+========================================= -->
+
+<main class="container" id="successSection">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>
+            Order Successfully Placed!
+        </h1>
+
+        <p>
+            Thank you for shopping with CloudCart.
+        </p>
+
+        <p>
+            Your order has been successfully received.
+        </p>
+
+        <p class="order-number">
+            Order ID:
+            <span id="orderNumber"></span>
+        </p>
+
+        <p>
+            We will deliver your order to the address you provided.
+        </p>
+
+        <button
+            class="home-button"
+            onclick="goHome()"
+        >
+            Continue Shopping
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- =========================================
+     CART POPUP
+========================================= -->
+
+<div
+    class="cart-overlay"
+    id="cartOverlay"
+    onclick="closeCartOutside(event)"
+>
+
+    <div
+        class="cart-panel"
+        onclick="event.stopPropagation()"
+    >
+
+        <div class="cart-header">
+
+            <h2>
+                Your Cart
+            </h2>
+
+            <button
+                class="close-cart"
+                onclick="closeCart()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div id="cartItems">
+
+            <p>
+                Your cart is empty.
+            </p>
+
+        </div>
+
+
+        <div class="cart-total">
+
+            <span>
+                Total
+            </span>
+
+            <span id="cartTotal">
+                ₹0
+            </span>
+
+        </div>
+
+
+        <button
+            class="checkout-cart-button"
+            onclick="checkoutFromCart()"
+        >
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   PRODUCT DATA
+   ========================================================= */
+
+const products = [
+
+    {
+        id: "samsung-s25",
+        category: "Mobiles",
+        name: "Samsung Galaxy S25",
+        price: 74999,
+
+        description:
+            "Premium Samsung smartphone with powerful performance and advanced camera features.",
+
+        features: [
+            "6.2-inch AMOLED display",
+            "Snapdragon processor",
+            "Advanced camera system",
+            "5G connectivity",
+            "Fast charging",
+            "Long battery life"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1610945265078-3c5e7f5c6b9e?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "oneplus13",
+        category: "Mobiles",
+        name: "OnePlus 13",
+        price: 69999,
+
+        description:
+            "High-performance OnePlus smartphone designed for speed, gaming and everyday use.",
+
+        features: [
+            "High refresh-rate AMOLED display",
+            "Powerful Snapdragon processor",
+            "Triple camera system",
+            "5G connectivity",
+            "Fast charging",
+            "Premium design"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "pixel9",
+        category: "Mobiles",
+        name: "Google Pixel 9",
+        price: 64999,
+
+        description:
+            "Google Pixel 9 with smart features, excellent camera performance and a clean Android experience.",
+
+        features: [
+            "High quality display",
+            "AI features",
+            "Advanced camera",
+            "5G connectivity",
+            "Fast performance"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1598965402089-897ce52e8355?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "xiaomi14",
+        category: "Mobiles",
+        name: "Xiaomi 14",
+        price: 59999,
+
+        description:
+            "Xiaomi 14 is a premium smartphone offering powerful performance, an excellent display and advanced camera capabilities.",
+
+        features: [
+            "6.36-inch AMOLED display",
+            "Snapdragon 8 Gen 3 processor",
+            "50MP triple camera system",
+            "5G connectivity",
+            "Fast charging",
+            "Premium glass design"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "vivo-v40",
+        category: "Mobiles",
+        name: "Vivo V40",
+        price: 54999,
+
+        description:
+            "Vivo V40 combines a stylish design, powerful performance and an advanced camera system for everyday use.",
+
+        features: [
+            "6.78-inch AMOLED display",
+            "Powerful Snapdragon processor",
+            "Advanced dual camera",
+            "5G connectivity",
+            "Fast charging",
+            "Large battery"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "iphone15",
+        category: "Mobiles",
+        name: "iPhone 15",
+        price: 69999,
+
+        description:
+            "iPhone 15 combines powerful performance, an advanced camera system and a premium design.",
+
+        features: [
+            "6.1-inch Super Retina XDR display",
+            "A16 Bionic chip",
+            "48MP main camera",
+            "5G connectivity",
+            "USB-C connectivity",
+            "All-day battery life"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "samsung-s24",
+        category: "Mobiles",
+        name: "Samsung Galaxy S24",
+        price: 64999,
+
+        description:
+            "Samsung Galaxy S24 delivers powerful performance, an excellent AMOLED display and advanced photography.",
+
+        features: [
+            "6.2-inch Dynamic AMOLED display",
+            "Powerful processor",
+            "50MP camera",
+            "5G connectivity",
+            "Fast charging",
+            "AI features"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1610945265078-3c5e7f5c6b9e?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "oneplus-12",
+        category: "Mobiles",
+        name: "OnePlus 12",
+        price: 59999,
+
+        description:
+            "OnePlus 12 offers flagship performance, a high refresh-rate display and a powerful camera system.",
+
+        features: [
+            "6.82-inch AMOLED display",
+            "Snapdragon processor",
+            "50MP triple camera",
+            "5G connectivity",
+            "Fast charging",
+            "Large battery"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "pixel-8",
+        category: "Mobiles",
+        name: "Google Pixel 8",
+        price: 54999,
+
+        description:
+            "Google Pixel 8 delivers smart AI features, excellent photography and a clean Android experience.",
+
+        features: [
+            "6.2-inch OLED display",
+            "Google Tensor processor",
+            "Advanced camera system",
+            "AI-powered features",
+            "5G connectivity",
+            "Fast charging"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1598965402089-897ce52e8355?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "xiaomi-13-pro",
+        category: "Mobiles",
+        name: "Xiaomi 13 Pro",
+        price: 57999,
+
+        description:
+            "Xiaomi 13 Pro combines flagship performance with a premium display and professional camera capabilities.",
+
+        features: [
+            "6.73-inch AMOLED display",
+            "Snapdragon processor",
+            "50MP triple camera",
+            "5G connectivity",
+            "Fast charging",
+            "Premium ceramic design"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "vivo-x100",
+        category: "Mobiles",
+        name: "Vivo X100",
+        price: 59999,
+
+        description:
+            "Vivo X100 offers a premium display, powerful performance and an advanced camera experience.",
+
+        features: [
+            "6.78-inch AMOLED display",
+            "Powerful processor",
+            "Advanced ZEISS camera",
+            "5G connectivity",
+            "Fast charging",
+            "Large battery"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "nothing-phone-2",
+        category: "Mobiles",
+        name: "Nothing Phone 2",
+        price: 44999,
+
+        description:
+            "Nothing Phone 2 features a unique transparent design, smooth performance and an excellent display.",
+
+        features: [
+            "6.7-inch OLED display",
+            "Snapdragon processor",
+            "Dual camera system",
+            "Glyph interface",
+            "5G connectivity",
+            "Fast charging"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "motorola-edge-50",
+        category: "Mobiles",
+        name: "Motorola Edge 50",
+        price: 39999,
+
+        description:
+            "Motorola Edge 50 offers a stylish design, smooth display and reliable performance for everyday use.",
+
+        features: [
+            "6.7-inch pOLED display",
+            "Powerful processor",
+            "Advanced camera",
+            "5G connectivity",
+            "Fast charging",
+            "Premium design"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "realme-12-pro",
+        category: "Mobiles",
+        name: "Realme 12 Pro",
+        price: 29999,
+
+        description:
+            "Realme 12 Pro provides a stylish design, powerful performance and a versatile camera system.",
+
+        features: [
+            "6.7-inch AMOLED display",
+            "Powerful Snapdragon processor",
+            "50MP camera",
+            "5G connectivity",
+            "Fast charging",
+            "Large battery"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "oppo-reno-12",
+        category: "Mobiles",
+        name: "OPPO Reno 12",
+        price: 32999,
+
+        description:
+            "OPPO Reno 12 combines a stylish design, AI camera features and smooth everyday performance.",
+
+        features: [
+            "6.7-inch AMOLED display",
+            "AI camera features",
+            "50MP main camera",
+            "5G connectivity",
+            "Fast charging",
+            "Premium design"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "iphone14",
+        category: "Mobiles",
+        name: "iPhone 14",
+        price: 59999,
+
+        description:
+            "iPhone 14 delivers powerful performance, an advanced camera system and a premium smartphone experience.",
+
+        features: [
+            "6.1-inch Super Retina XDR display",
+            "A15 Bionic chip",
+            "12MP dual camera system",
+            "5G connectivity",
+            "Face ID",
+            "All-day battery life"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1603921326210-6edd2d60ca68?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "samsung-s23",
+        category: "Mobiles",
+        name: "Samsung Galaxy S23",
+        price: 49999,
+
+        description:
+            "Samsung Galaxy S23 offers a compact premium design, powerful performance and an excellent camera system.",
+
+        features: [
+            "6.1-inch Dynamic AMOLED display",
+            "Snapdragon processor",
+            "50MP main camera",
+            "5G connectivity",
+            "Fast charging",
+            "Premium design"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1610945264803-c22b62d2a7b3?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "oneplus-11",
+        category: "Mobiles",
+        name: "OnePlus 11",
+        price: 54999,
+
+        description:
+            "OnePlus 11 delivers flagship performance, a smooth AMOLED display and an advanced camera system.",
+
+        features: [
+            "6.7-inch AMOLED display",
+            "Snapdragon processor",
+            "50MP triple camera",
+            "5G connectivity",
+            "Fast charging",
+            "Large battery"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "pixel-7",
+        category: "Mobiles",
+        name: "Google Pixel 7",
+        price: 44999,
+
+        description:
+            "Google Pixel 7 provides excellent photography, smooth Android performance and useful AI features.",
+
+        features: [
+            "6.3-inch OLED display",
+            "Google Tensor processor",
+            "50MP camera",
+            "AI photography",
+            "5G connectivity",
+            "Fast charging"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "xiaomi-13",
+        category: "Mobiles",
+        name: "Xiaomi 13",
+        price: 49999,
+
+        description:
+            "Xiaomi 13 combines powerful performance, a premium display and an advanced camera experience.",
+
+        features: [
+            "6.36-inch AMOLED display",
+            "Snapdragon processor",
+            "50MP camera",
+            "5G connectivity",
+            "Fast charging",
+            "Premium design"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "vivo-x90",
+        category: "Mobiles",
+        name: "Vivo X90",
+        price: 47999,
+
+        description:
+            "Vivo X90 offers a vibrant AMOLED display, powerful performance and advanced photography features.",
+
+        features: [
+            "6.78-inch AMOLED display",
+            "Powerful processor",
+            "ZEISS camera system",
+            "5G connectivity",
+            "Fast charging",
+            "Large battery"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "oppo-reno-11",
+        category: "Mobiles",
+        name: "OPPO Reno 11",
+        price: 32999,
+
+        description:
+            "OPPO Reno 11 combines a stylish design, smooth performance and an advanced portrait camera.",
+
+        features: [
+            "6.7-inch AMOLED display",
+            "50MP main camera",
+            "Portrait photography",
+            "5G connectivity",
+            "Fast charging",
+            "Premium design"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "realme-gt-5",
+        category: "Mobiles",
+        name: "Realme GT 5",
+        price: 39999,
+
+        description:
+            "Realme GT 5 is designed for high performance with a fast processor, smooth display and fast charging.",
+
+        features: [
+            "6.74-inch AMOLED display",
+            "Snapdragon processor",
+            "50MP camera",
+            "5G connectivity",
+            "Fast charging",
+            "Large battery"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "motorola-edge-40",
+        category: "Mobiles",
+        name: "Motorola Edge 40",
+        price: 29999,
+
+        description:
+            "Motorola Edge 40 combines a slim premium design, smooth display and reliable everyday performance.",
+
+        features: [
+            "6.55-inch pOLED display",
+            "Powerful processor",
+            "50MP camera",
+            "5G connectivity",
+            "Fast charging",
+            "Slim design"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+
+    {
+        id: "nothing-phone-2a",
+        category: "Mobiles",
+        name: "Nothing Phone 2a",
+        price: 27999,
+
+        description:
+            "Nothing Phone 2a features a unique design, smooth performance and a bright AMOLED display.",
+
+        features: [
+            "6.7-inch AMOLED display",
+            "Powerful processor",
+            "50MP dual camera",
+            "Glyph-inspired design",
+            "5G connectivity",
+            "Fast charging"
+        ],
+
+        images: [
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=1000&q=80"
+        ]
+    },
+
+    /* =================================================
+   LAPTOPS
+================================================= */
+
+{
+    id: "hp-pavilion",
+    category: "Laptops",
+    name: "HP Pavilion Laptop",
+    price: 54999,
+
+    description:
+        "HP Pavilion Laptop is a reliable laptop designed for study, work, entertainment and everyday computing.",
+
+    features: [
+        "15.6-inch Full HD display",
+        "Intel Core processor",
+        "8GB RAM",
+        "512GB SSD",
+        "Windows operating system",
+        "Long battery life"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "hp-victus",
+    category: "Laptops",
+    name: "HP Victus Gaming Laptop",
+    price: 74999,
+
+    description:
+        "HP Victus Gaming Laptop is designed for gaming, performance and demanding everyday tasks.",
+
+    features: [
+        "15.6-inch Full HD display",
+        "Powerful gaming processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Dedicated graphics",
+        "Gaming performance"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "hp-envy",
+    category: "Laptops",
+    name: "HP Envy Laptop",
+    price: 89999,
+
+    description:
+        "HP Envy Laptop combines premium design, strong performance and features for work and entertainment.",
+
+    features: [
+        "Premium display",
+        "Intel Core processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Premium metal design",
+        "Fast performance"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "dell-inspiron",
+    category: "Laptops",
+    name: "Dell Inspiron",
+    price: 62999,
+
+    description:
+        "Dell Inspiron is a versatile laptop suitable for students, professionals and everyday computing.",
+
+    features: [
+        "15.6-inch display",
+        "Intel Core processor",
+        "8GB RAM",
+        "512GB SSD",
+        "Windows operating system",
+        "Reliable performance"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "acer-nitro-v",
+    category: "Laptops",
+    name: "Acer Nitro V Gaming Laptop",
+    price: 74999,
+
+    description:
+        "Acer Nitro V is a gaming laptop built for smooth gaming, multitasking and high-performance workloads.",
+
+    features: [
+        "15.6-inch Full HD display",
+        "Gaming processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Dedicated graphics",
+        "Gaming keyboard"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "acer-swift-go",
+    category: "Laptops",
+    name: "Acer Swift Go 14",
+    price: 69999,
+
+    description:
+        "Acer Swift Go 14 is a lightweight laptop designed for productivity, study and travel.",
+
+    features: [
+        "14-inch display",
+        "Intel Core processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Lightweight design",
+        "Long battery life"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "lenovo-ideapad-5",
+    category: "Laptops",
+    name: "Lenovo IdeaPad 5",
+    price: 57999,
+
+    description:
+        "Lenovo IdeaPad 5 provides dependable performance for students, office work and everyday use.",
+
+    features: [
+        "15.6-inch display",
+        "AMD or Intel processor",
+        "8GB RAM",
+        "512GB SSD",
+        "Full HD display",
+        "Comfortable keyboard"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1602080858428-57174f9431cf?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1602080858428-57174f9431cf?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1602080858428-57174f9431cf?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "lenovo-legion-5",
+    category: "Laptops",
+    name: "Lenovo Legion 5",
+    price: 99999,
+
+    description:
+        "Lenovo Legion 5 is a powerful gaming laptop designed for demanding games and performance workloads.",
+
+    features: [
+        "15.6-inch gaming display",
+        "High-performance processor",
+        "16GB RAM",
+        "1TB SSD",
+        "Dedicated graphics",
+        "Advanced cooling system"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "lenovo-yoga-7",
+    category: "Laptops",
+    name: "Lenovo Yoga 7",
+    price: 84999,
+
+    description:
+        "Lenovo Yoga 7 is a premium versatile laptop suitable for productivity, creativity and entertainment.",
+
+    features: [
+        "14-inch touchscreen display",
+        "Powerful processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Convertible design",
+        "Long battery life"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "dell-xps-13",
+    category: "Laptops",
+    name: "Dell XPS 13",
+    price: 119999,
+
+    description:
+        "Dell XPS 13 is a premium compact laptop offering powerful performance and a sleek design.",
+
+    features: [
+        "13.4-inch high-resolution display",
+        "Intel Core processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Premium compact design",
+        "Long battery life"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "dell-g15",
+    category: "Laptops",
+    name: "Dell G15 Gaming Laptop",
+    price: 89999,
+
+    description:
+        "Dell G15 Gaming Laptop delivers strong gaming performance with a powerful processor and dedicated graphics.",
+
+    features: [
+        "15.6-inch Full HD display",
+        "Gaming processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Dedicated graphics",
+        "Advanced cooling"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "dell-latitude",
+    category: "Laptops",
+    name: "Dell Latitude 5440",
+    price: 79999,
+
+    description:
+        "Dell Latitude 5440 is a professional laptop designed for business, office work and productivity.",
+
+    features: [
+        "14-inch Full HD display",
+        "Intel Core processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Business-class design",
+        "Security features"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "hp-omen-16",
+    category: "Laptops",
+    name: "HP Omen 16 Gaming Laptop",
+    price: 109999,
+
+    description:
+        "HP Omen 16 is a high-performance gaming laptop designed for demanding games and creative workloads.",
+
+    features: [
+        "16.1-inch gaming display",
+        "High-performance processor",
+        "16GB RAM",
+        "1TB SSD",
+        "Dedicated graphics",
+        "Advanced cooling"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1593642702749-b7d2a804fbcf?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642702749-b7d2a804fbcf?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642702749-b7d2a804fbcf?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "hp-elitebook",
+    category: "Laptops",
+    name: "HP EliteBook 840",
+    price: 94999,
+
+    description:
+        "HP EliteBook 840 is a professional business laptop designed for productivity and office use.",
+
+    features: [
+        "14-inch Full HD display",
+        "Intel Core processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Premium business design",
+        "Security features"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "hp-15s",
+    category: "Laptops",
+    name: "HP 15s Laptop",
+    price: 47999,
+
+    description:
+        "HP 15s is an affordable everyday laptop suitable for study, office work and entertainment.",
+
+    features: [
+        "15.6-inch Full HD display",
+        "Intel Core processor",
+        "8GB RAM",
+        "512GB SSD",
+        "Windows operating system",
+        "Long battery life"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "msi-katana",
+    category: "Laptops",
+    name: "MSI Katana Gaming Laptop",
+    price: 89999,
+
+    description:
+        "MSI Katana Gaming Laptop is designed for gaming with powerful hardware and dedicated graphics.",
+
+    features: [
+        "15.6-inch gaming display",
+        "High-performance processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Dedicated graphics",
+        "Gaming keyboard"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "msi-modern-14",
+    category: "Laptops",
+    name: "MSI Modern 14",
+    price: 59999,
+
+    description:
+        "MSI Modern 14 is a lightweight laptop designed for productivity, study and everyday computing.",
+
+    features: [
+        "14-inch Full HD display",
+        "Intel Core processor",
+        "8GB RAM",
+        "512GB SSD",
+        "Lightweight design",
+        "Long battery life"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+{
+    id: "samsung-galaxy-book",
+    category: "Laptops",
+    name: "Samsung Galaxy Book 4",
+    price: 89999,
+
+    description:
+        "Samsung Galaxy Book 4 is a sleek laptop designed for productivity, study and everyday use.",
+
+    features: [
+        "15.6-inch display",
+        "Intel Core processor",
+        "16GB RAM",
+        "512GB SSD",
+        "Slim and lightweight design",
+        "Long battery life"
+    ],
+
+    images: [
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80"
+    ]
+},
+
+
+
+  /* =================================================
+   HEADPHONES
+================================================= */
+
+{
+    id: "sony-wh1000xm5",
+    category: "headphones",
+    name: "Sony WH-1000XM5",
+    price: 29999,
+    image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Premium wireless noise cancelling headphones with excellent sound quality, powerful bass and a comfortable over-ear design.",
+    features: [
+        "Active Noise Cancellation",
+        "Wireless Bluetooth",
+        "Long battery life",
+        "Comfortable over-ear design"
+    ]
+},
+
+{
+    id: "sony-whch720n",
+    category: "headphones",
+    name: "Sony WH-CH720N",
+    price: 9999,
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Lightweight wireless headphones offering noise cancellation, clear sound and comfortable everyday listening.",
+    features: [
+        "Digital Noise Cancellation",
+        "Bluetooth Wireless",
+        "Lightweight design",
+        "Long battery life"
+    ]
+},
+
+{
+    id: "boat-rockerz-550",
+    category: "headphones",
+    name: "boAt Rockerz 550",
+    price: 1999,
+    image: "https://images.unsplash.com/photo-1577174881658-0f30ed549adc?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1577174881658-0f30ed549adc?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Affordable wireless headphones with powerful bass and a comfortable over-ear design for everyday entertainment.",
+    features: [
+        "Wireless Bluetooth",
+        "Powerful Bass",
+        "Over-ear Design",
+        "Long Playback Time"
+    ]
+},
+
+{
+    id: "boat-rockerz-450",
+    category: "headphones",
+    name: "boAt Rockerz 450",
+    price: 1499,
+    image: "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Lightweight wireless headphones designed for music, calls and comfortable everyday use.",
+    features: [
+        "Bluetooth Wireless",
+        "Lightweight Design",
+        "Comfortable Ear Cushions",
+        "Built-in Microphone"
+    ]
+},
+
+{
+    id: "jbl-tune-760nc",
+    category: "headphones",
+    name: "JBL Tune 760NC",
+    price: 5999,
+    image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Wireless JBL headphones delivering powerful audio with active noise cancellation and comfortable listening.",
+    features: [
+        "Active Noise Cancellation",
+        "JBL Pure Bass Sound",
+        "Wireless Bluetooth",
+        "Comfortable Foldable Design"
+    ]
+},
+
+{
+    id: "jbl-live-660nc",
+    category: "headphones",
+    name: "JBL Live 660NC",
+    price: 8999,
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Premium JBL wireless headphones with noise cancellation, rich sound and a comfortable fit for long listening sessions.",
+    features: [
+        "Adaptive Noise Cancellation",
+        "JBL Signature Sound",
+        "Ambient Aware Mode",
+        "Long Battery Life"
+    ]
+},
+
+{
+    id: "jbl-tune-510bt",
+    category: "headphones",
+    name: "JBL Tune 510BT",
+    price: 2999,
+    image: "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Compact Bluetooth headphones with JBL sound, comfortable fit and long battery life for everyday use.",
+    features: [
+        "JBL Pure Bass Sound",
+        "Bluetooth Wireless",
+        "Lightweight Design",
+        "Long Battery Life"
+    ]
+},
+
+{
+    id: "apple-airpods-max",
+    category: "headphones",
+    name: "Apple AirPods Max",
+    price: 59999,
+    image: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Premium Apple over-ear headphones offering immersive sound, active noise cancellation and a luxurious comfortable design.",
+    features: [
+        "Active Noise Cancellation",
+        "Spatial Audio",
+        "Wireless Bluetooth",
+        "Premium Over-ear Design"
+    ]
+},
+
+{
+    id: "apple-airpods-pro",
+    category: "headphones",
+    name: "Apple AirPods Pro",
+    price: 24999,
+    image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Compact wireless earbuds with active noise cancellation, immersive audio and a comfortable in-ear fit.",
+    features: [
+        "Active Noise Cancellation",
+        "Transparency Mode",
+        "Spatial Audio",
+        "Wireless Charging"
+    ]
+},
+
+{
+    id: "sennheiser-momentum-4",
+    category: "headphones",
+    name: "Sennheiser Momentum 4",
+    price: 29999,
+    image: "https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Premium wireless headphones delivering detailed sound, adaptive noise cancellation and excellent long-term comfort.",
+    features: [
+        "Adaptive Noise Cancellation",
+        "High-quality Wireless Audio",
+        "Long Battery Life",
+        "Comfortable Over-ear Design"
+    ]
+},
+
+{
+    id: "sennheiser-hd450bt",
+    category: "headphones",
+    name: "Sennheiser HD 450BT",
+    price: 9999,
+    image: "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Wireless Bluetooth headphones with balanced sound, noise cancellation and a comfortable design for daily listening.",
+    features: [
+        "Active Noise Cancellation",
+        "Bluetooth Wireless",
+        "Detailed Sound",
+        "Foldable Design"
+    ]
+},
+
+{
+    id: "bose-qc45",
+    category: "headphones",
+    name: "Bose QuietComfort 45",
+    price: 24999,
+    image: "https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Comfortable Bose wireless headphones designed for excellent noise cancellation and clear, balanced audio.",
+    features: [
+        "Active Noise Cancellation",
+        "Quiet and Aware Modes",
+        "Bluetooth Wireless",
+        "Comfortable Ear Cushions"
+    ]
+},
+
+{
+    id: "bose-700",
+    category: "headphones",
+    name: "Bose Noise Cancelling 700",
+    price: 32999,
+    image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Premium Bose headphones featuring advanced noise cancellation, clear calls and immersive wireless audio.",
+    features: [
+        "Adjustable Noise Cancellation",
+        "Clear Voice Pickup",
+        "Bluetooth Wireless",
+        "Touch Controls"
+    ]
+},
+
+{
+    id: "oneplus-bullets",
+    category: "headphones",
+    name: "OnePlus Bullets Wireless Z2",
+    price: 1999,
+    image: "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Wireless neckband headphones designed for everyday music and calls with powerful sound and a comfortable fit.",
+    features: [
+        "Wireless Bluetooth",
+        "Fast Charging",
+        "Environmental Noise Cancellation",
+        "Flexible Neckband Design"
+    ]
+},
+
+{
+    id: "realme-buds-wireless",
+    category: "headphones",
+    name: "Realme Buds Wireless 3",
+    price: 2499,
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Affordable wireless earphones offering powerful sound, comfortable wearing and reliable everyday performance.",
+    features: [
+        "Wireless Bluetooth",
+        "Active Noise Cancellation",
+        "Powerful Bass",
+        "Long Battery Life"
+    ]
+},
+
+{
+    id: "skullcandy-crusher",
+    category: "headphones",
+    name: "Skullcandy Crusher Evo",
+    price: 13999,
+    image: "https://images.unsplash.com/photo-1577174881658-0f30ed549adc?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1577174881658-0f30ed549adc?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Wireless headphones designed for powerful bass with a comfortable fit and immersive listening experience.",
+    features: [
+        "Adjustable Sensory Bass",
+        "Bluetooth Wireless",
+        "Powerful Bass",
+        "Long Battery Life"
+    ]
+},
+
+{
+    id: "soundcore-q45",
+    category: "headphones",
+    name: "Soundcore Space Q45",
+    price: 10999,
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Wireless headphones with active noise cancellation, immersive sound and comfortable long-duration listening.",
+    features: [
+        "Adaptive Noise Cancellation",
+        "Hi-Res Audio",
+        "Bluetooth Wireless",
+        "Long Battery Life"
+    ]
+},
+
+{
+    id: "audio-technica-m50x",
+    category: "headphones",
+    name: "Audio-Technica ATH-M50x",
+    price: 14999,
+    image: "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Professional studio headphones known for detailed, accurate audio and a durable over-ear design.",
+    features: [
+        "Professional Studio Sound",
+        "Over-ear Design",
+        "Detachable Cables",
+        "Excellent Sound Isolation"
+    ]
+},
+
+{
+    id: "beats-studio-pro",
+    category: "headphones",
+    name: "Beats Studio Pro",
+    price: 29999,
+    image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Premium wireless headphones with powerful sound, active noise cancellation and a stylish comfortable design.",
+    features: [
+        "Active Noise Cancellation",
+        "Transparency Mode",
+        "Wireless Bluetooth",
+        "USB-C Audio"
+    ]
+},
+
+{
+    id: "noise-headphones",
+    category: "headphones",
+    name: "Noise Wireless Headphones",
+    price: 1999,
+    image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80",
+    images: [
+        "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80"
+    ],
+    description: "Affordable wireless headphones designed for everyday entertainment with comfortable listening and reliable battery life.",
+    features: [
+        "Wireless Bluetooth",
+        "Noise Cancellation",
+        "Comfortable Ear Cushions",
+        "Long Battery Life"
+    ]
+},
+]
+
+
+/* =================================================
+   CAMERAS
+================================================= */
+
+
+
+
+
+/* =========================================================
+   GLOBAL VARIABLES
+========================================================= */
+
+let currentProduct = null;
+
+let currentQuantity = 1;
+
+let checkoutProduct = null;
+
+
+/* =========================================================
+   GET PRODUCT ID FROM URL
+========================================================= */
+
+function getProductId() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    return params.get("id");
+}
+
+
+/* =========================================================
+   FIND PRODUCT
+========================================================= */
+
+function findProduct() {
+
+    const productId = getProductId();
+
+    if (!productId) {
+        return null;
+    }
+
+    return products.find(function(product) {
+
+        return product.id === productId;
+
+    });
+}
+
+
+/* =========================================================
+   LOAD PRODUCT
+========================================================= */
+
+function loadProduct() {
+
+    const productContainer =
+        document.getElementById("productContainer");
+
+    currentProduct = findProduct();
+
+    if (!currentProduct) {
+
+        productContainer.innerHTML = `
+
+            <div class="error-box">
+
+                <h2>
+                    Product Not Found
+                </h2>
+
+                <p>
+                    The product you selected could not be found.
+                </p>
+
+                <button onclick="goHome()">
+                    Back to Products
+                </button>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    document.title =
+        currentProduct.name + " - CloudCart";
+
+
+    productContainer.innerHTML = `
+
+        <div class="product-card">
+
+            <div class="image-section">
+
+                <img
+                    id="mainImage"
+                    class="main-image"
+                    src="${currentProduct.images[0]}"
+                    alt="${escapeHtml(currentProduct.name)}"
+                    onerror="imageError(this)"
+                >
+
+                <div class="thumbnail-container">
+
+                    ${currentProduct.images.map(function(image, index) {
+
+                        return `
+
+                            <img
+                                class="thumbnail ${index === 0 ? "active" : ""}"
+                                src="${image}"
+                                alt="${escapeHtml(currentProduct.name)}"
+                                onclick="changeImage('${image}', this)"
+                                onerror="imageError(this)"
+                            >
+
+                        `;
+
+                    }).join("")}
+
+                </div>
+
+            </div>
+
+
+            <div class="details-section">
+
+                <span class="category">
+                    ${escapeHtml(currentProduct.category)}
+                </span>
+
+
+                <h1 class="product-name">
+                    ${escapeHtml(currentProduct.name)}
+                </h1>
+
+
+                <div class="rating">
+                    ★★★★★
+                    <span style="color:#64748b;font-size:14px;">
+                        4.8 / 5
+                    </span>
+                </div>
+
+
+                <div class="price">
+                    ${formatPrice(currentProduct.price)}
+                </div>
+
+
+                <p class="description">
+                    ${escapeHtml(currentProduct.description)}
+                </p>
+
+
+                <h3 class="features-title">
+                    Key Features
+                </h3>
+
+
+                <ul class="features">
+
+                    ${currentProduct.features.map(function(feature) {
+
+                        return `
+                            <li>
+                                ${escapeHtml(feature)}
+                            </li>
+                        `;
+
+                    }).join("")}
+
+                </ul>
+
+
+                <div class="quantity-title">
+                    Quantity
+                </div>
+
+
+                <div class="quantity-box">
+
+                    <button onclick="decreaseQuantity()">
+                        −
+                    </button>
+
+                    <span id="quantity">
+                        1
+                    </span>
+
+                    <button onclick="increaseQuantity()">
+                        +
+                    </button>
+
+                </div>
+
+
+                <div class="actions">
+
+                    <button
+                        class="add-cart"
+                        onclick="addToCart()"
+                    >
+                        🛒 Add to Cart
+                    </button>
+
+
+                    <button
+                        class="buy-now"
+                        onclick="buyNow()"
+                    >
+                        Buy Now
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="productMessage"
+                    class="message"
+                ></div>
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+/* =========================================================
+   CHANGE MAIN IMAGE
+========================================================= */
+
+function changeImage(image, thumbnail) {
+
+    const mainImage =
+        document.getElementById("mainImage");
+
+    if (mainImage) {
+        mainImage.src = image;
+    }
+
+
+    document
+        .querySelectorAll(".thumbnail")
+        .forEach(function(item) {
+
+            item.classList.remove("active");
+
+        });
+
+
+    if (thumbnail) {
+        thumbnail.classList.add("active");
+    }
+}
+
+
+/* =========================================================
+   IMAGE ERROR
+========================================================= */
+
+function imageError(image) {
+
+    image.src =
+        "https://via.placeholder.com/600x600?text=Product+Image";
+}
+
+
+/* =========================================================
+   QUANTITY
+========================================================= */
+
+function increaseQuantity() {
+
+    currentQuantity++;
+
+    document.getElementById("quantity").textContent =
+        currentQuantity;
+}
+
+
+function decreaseQuantity() {
+
+    if (currentQuantity > 1) {
+
+        currentQuantity--;
+
+        document.getElementById("quantity").textContent =
+            currentQuantity;
+    }
+}
+
+
+/* =========================================================
+   FORMAT PRICE
+========================================================= */
+
+function formatPrice(price) {
+
+    return "₹" + Number(price).toLocaleString("en-IN");
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/* =========================================================
+   GET CART
+========================================================= */
+
+function getCart() {
+
+    try {
+
+        const cart =
+            JSON.parse(localStorage.getItem("cart"));
+
+        return Array.isArray(cart) ? cart : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+}
+
+
+/* =========================================================
+   SAVE CART
+========================================================= */
+
+function saveCart(cart) {
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+}
+
+
+/* =========================================================
+   ADD TO CART
+========================================================= */
+
+function addToCart() {
+
+    if (!currentProduct) {
+        return;
+    }
+
+
+    const cart = getCart();
+
+
+    const existing =
+        cart.find(function(item) {
+
+            return item.id === currentProduct.id;
+
+        });
+
+
+    if (existing) {
+
+        existing.quantity =
+            Number(existing.quantity || 0) +
+            currentQuantity;
+
+    } else {
+
+        cart.push({
+
+            id: currentProduct.id,
+
+            name: currentProduct.name,
+
+            price: currentProduct.price,
+
+            image: currentProduct.images[0],
+
+            quantity: currentQuantity
+
+        });
+
+    }
+
+
+    saveCart(cart);
+
+
+    const message =
+        document.getElementById("productMessage");
+
+
+    message.textContent =
+        currentProduct.name +
+        " added to your cart successfully!";
+
+
+    message.className =
+        "message success";
+
+
+    setTimeout(function() {
+
+        message.className = "message";
+
+    }, 3000);
+}
+
+
+/* =========================================================
+   BUY NOW
+========================================================= */
+
+function buyNow() {
+
+    if (!currentProduct) {
+        return;
+    }
+
+
+    checkoutProduct = {
+
+        id: currentProduct.id,
+
+        name: currentProduct.name,
+
+        price: currentProduct.price,
+
+        image: currentProduct.images[0],
+
+        quantity: currentQuantity
+
+    };
+
+
+    showCheckout(checkoutProduct);
+}
+
+
+/* =========================================================
+   SHOW CHECKOUT
+========================================================= */
+
+function showCheckout(product) {
+
+    document.getElementById("productSection")
+        .style.display = "none";
+
+
+    document.getElementById("checkoutSection")
+        .style.display = "block";
+
+
+    document.getElementById("successSection")
+        .style.display = "none";
+
+
+    document.getElementById("summaryProduct")
+        .textContent = product.name;
+
+
+    document.getElementById("summaryQuantity")
+        .textContent = "x" + product.quantity;
+
+
+    const total =
+        Number(product.price) *
+        Number(product.quantity);
+
+
+    document.getElementById("summaryPrice")
+        .textContent = formatPrice(total);
+
+
+    document.getElementById("summaryTotal")
+        .textContent = formatPrice(total);
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =========================================================
+   CHECKOUT FROM CART
+========================================================= */
+
+function checkoutFromCart() {
+
+    const cart = getCart();
+
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty.");
+
+        return;
+    }
+
+
+    if (cart.length === 1) {
+
+        checkoutProduct = cart[0];
+
+        closeCart();
+
+        showCheckout(checkoutProduct);
+
+        return;
+    }
+
+
+    alert(
+        "Please use Buy Now for a single-product checkout. " +
+        "Multi-product checkout can be handled from your cart page."
+    );
+}
+
+
+/* =========================================================
+   PLACE ORDER
+========================================================= */
+
+document
+    .getElementById("checkoutForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        if (!checkoutProduct) {
+
+            alert("No product selected.");
+
+            return;
+        }
+
+
+        const customerName =
+            document.getElementById("customerName").value.trim();
+
+
+        const customerPhone =
+            document.getElementById("customerPhone").value.trim();
+
+
+        const customerEmail =
+            document.getElementById("customerEmail").value.trim();
+
+
+        const paymentMethod =
+            document.getElementById("paymentMethod").value;
+
+
+        const address =
+            document.getElementById("address").value.trim();
+
+
+        const city =
+            document.getElementById("city").value.trim();
+
+
+        const pincode =
+            document.getElementById("pincode").value.trim();
+
+
+        if (
+            !customerName ||
+            !customerPhone ||
+            !customerEmail ||
+            !paymentMethod ||
+            !address ||
+            !city ||
+            !pincode
+        ) {
+
+            alert("Please fill all the required fields.");
+
+            return;
+        }
+
+
+        if (!/^[0-9]{10}$/.test(customerPhone)) {
+
+            alert(
+                "Please enter a valid 10-digit phone number."
+            );
+
+            return;
+        }
+
+
+        if (!/^[0-9]{6}$/.test(pincode)) {
+
+            alert(
+                "Please enter a valid 6-digit PIN code."
+            );
+
+            return;
+        }
+
+
+        const orderId =
+            "CC-" +
+            Date.now().toString().slice(-8);
+
+
+        const total =
+            Number(checkoutProduct.price) *
+            Number(checkoutProduct.quantity);
+
+
+        const order = {
+
+            orderId: orderId,
+
+            productId: checkoutProduct.id,
+
+            productName: checkoutProduct.name,
+
+            price: checkoutProduct.price,
+
+            quantity: checkoutProduct.quantity,
+
+            total: total,
+
+            customer: {
+
+                name: customerName,
+
+                phone: customerPhone,
+
+                email: customerEmail,
+
+                address: address,
+
+                city: city,
+
+                pincode: pincode
+
+            },
+
+            paymentMethod: paymentMethod,
+
+            orderDate: new Date().toISOString()
+
+        };
+
+
+        /*
+         * Save the order locally.
+         *
+         * This makes the frontend work even when
+         * your backend API is not running.
+         */
+
+        localStorage.setItem(
+            "lastOrder",
+            JSON.stringify(order)
+        );
+
+
+        /*
+         * Add order to local order history.
+         */
+
+        let orders = [];
+
+        try {
+
+            orders =
+                JSON.parse(
+                    localStorage.getItem("orders")
+                ) || [];
+
+        } catch (error) {
+
+            orders = [];
+
+        }
+
+
+        orders.push(order);
+
+
+        localStorage.setItem(
+            "orders",
+            JSON.stringify(orders)
+        );
+
+
+        /*
+         * Remove purchased product from cart.
+         */
+
+        let cart = getCart();
+
+
+        cart = cart.filter(function(item) {
+
+            return item.id !== checkoutProduct.id;
+
+        });
+
+
+        saveCart(cart);
+
+
+        /*
+         * Show success page.
+         */
+
+        document.getElementById("checkoutSection")
+            .style.display = "none";
+
+
+        document.getElementById("productSection")
+            .style.display = "none";
+
+
+        document.getElementById("successSection")
+            .style.display = "block";
+
+
+        document.getElementById("orderNumber")
+            .textContent = orderId;
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+/* =========================================================
+   CART COUNT
+========================================================= */
+
+function updateCartCount() {
+
+    const cart = getCart();
+
+
+    const count =
+        cart.reduce(function(total, item) {
+
+            return total +
+                Number(item.quantity || 0);
+
+        }, 0);
+
+
+    const cartCount =
+        document.getElementById("cartCount");
+
+
+    if (cartCount) {
+
+        cartCount.textContent = count;
+
+    }
+}
+
+
+/* =========================================================
+   OPEN CART
+========================================================= */
+
+function openCart() {
+
+    renderCart();
+
+    document
+        .getElementById("cartOverlay")
+        .classList.add("show");
+}
+
+
+/* =========================================================
+   CLOSE CART
+========================================================= */
+
+function closeCart() {
+
+    document
+        .getElementById("cartOverlay")
+        .classList.remove("show");
+}
+
+
+/* =========================================================
+   CLOSE CART OUTSIDE
+========================================================= */
+
+function closeCartOutside(event) {
+
+    if (
+        event.target ===
+        document.getElementById("cartOverlay")
+    ) {
+
+        closeCart();
+
+    }
+}
+
+
+/* =========================================================
+   RENDER CART
+========================================================= */
+
+function renderCart() {
+
+    const cart = getCart();
+
+    const container =
+        document.getElementById("cartItems");
+
+
+    if (cart.length === 0) {
+
+        container.innerHTML = `
+
+            <p style="color:#64748b;">
+                Your cart is empty.
+            </p>
+
+        `;
+
+        document.getElementById("cartTotal")
+            .textContent = "₹0";
+
+        return;
+    }
+
+
+    let total = 0;
+
+
+    container.innerHTML =
+        cart.map(function(item) {
+
+            const itemTotal =
+                Number(item.price) *
+                Number(item.quantity);
+
+
+            total += itemTotal;
+
+
+            return `
+
+                <div class="cart-item">
+
+                    <img
+                        src="${item.image}"
+                        alt="${escapeHtml(item.name)}"
+                        onerror="imageError(this)"
+                    >
+
+                    <div class="cart-item-info">
+
+                        <div class="cart-item-name">
+                            ${escapeHtml(item.name)}
+                        </div>
+
+                        <div>
+                            Quantity:
+                            ${item.quantity}
+                        </div>
+
+                        <div class="cart-item-price">
+                            ${formatPrice(itemTotal)}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("");
+
+
+    document.getElementById("cartTotal")
+        .textContent = formatPrice(total);
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function goHome() {
+
+    window.location.href = "products.html";
+}
+
+
+function goBack() {
+
+    if (document.referrer) {
+
+        window.history.back();
+
+    } else {
+
+        goHome();
+
+    }
+}
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    updateCartCount();
+
+    loadProduct();
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudCart - Wishlist</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #111827;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 18px 50px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        /* WISHLIST */
+
+        .wishlist-section {
+            width: 95%;
+            max-width: 1400px;
+            margin: 40px auto 70px;
+        }
+
+        .wishlist-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .wishlist-title h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .wishlist-title p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        /* GRID */
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* CARD */
+
+        .wishlist-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+
+            border: 1px solid #e5e7eb;
+
+            transition: 0.3s;
+        }
+
+        .wishlist-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* IMAGE */
+
+        .wishlist-image {
+            height: 200px;
+            background: #f1f5f9;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wishlist-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* INFO */
+
+        .wishlist-info {
+            padding: 18px;
+        }
+
+        .wishlist-category {
+            font-size: 11px;
+            font-weight: bold;
+            color: #2563eb;
+
+            letter-spacing: 1px;
+        }
+
+        .wishlist-info h3 {
+            margin: 8px 0;
+            font-size: 19px;
+        }
+
+        .wishlist-price {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* BUTTONS */
+
+        .wishlist-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cart-btn,
+        .remove-btn {
+            flex: 1;
+
+            border: none;
+            padding: 10px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cart-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .cart-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .remove-btn {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .remove-btn:hover {
+            background: #fecaca;
+        }
+
+        /* EMPTY */
+
+        .empty-wishlist {
+            text-align: center;
+            padding: 70px 20px;
+
+            background: white;
+            border-radius: 18px;
+
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .empty-wishlist .heart {
+            font-size: 60px;
+        }
+
+        .empty-wishlist h2 {
+            margin: 15px 0 8px;
+        }
+
+        .empty-wishlist p {
+            color: #64748b;
+        }
+
+        .shop-btn {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 12px 22px;
+
+            background: #2563eb;
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 1000px) {
+            .wishlist-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px 20px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wishlist-title h1 {
+                font-size: 28px;
+            }
+        }
+
+        /* =========================================
+   BUY NOW BUTTON
+========================================= */
+
+.buy-btn {
+    flex: 1;
+
+    border: none;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    background: #16a34a;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background: #15803d;
+
+    transform: translateY(-2px);
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🛒 <span>CloudCart</span>
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="products.html">Products</a>
+
+        <a href="cart.html">Cart</a>
+
+        <a href="login.html">Login</a>
+
+        <a href="register.html">Register</a>
+
+        <a href="my-orders.html">My Orders</a>
+
+        <a href="wishlist.html">❤️ Wishlist</a>
+
+    </nav>
+
+</header>
+
+
+<section class="wishlist-section">
+
+    <div class="wishlist-title">
+
+        <h1>❤️ My Wishlist</h1>
+
+        <p>Your favorite products saved in one place.</p>
+
+    </div>
+
+
+    <div id="wishlistContainer">
+
+        <!-- Products will appear here -->
+
+    </div>
+
+</section>
+
+
+<script src="js/script.js"></script>
+
+<script>
+
+function displayWishlist() {
+
+    const wishlist =
+        JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    const container =
+        document.getElementById("wishlistContainer");
+
+
+    /* EMPTY WISHLIST */
+
+    if (wishlist.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="empty-wishlist">
+
+                <div class="heart">♡</div>
+
+                <h2>Your Wishlist is Empty</h2>
+
+                <p>
+                    Save products you love by clicking the ❤️ button.
+                </p>
+
+                <a href="products.html" class="shop-btn">
+                    Start Shopping →
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    /* PRODUCTS */
+
+    let html = '<div class="wishlist-grid">';
+
+
+    wishlist.forEach(product => {
+
+        html += `
+
+            <div class="wishlist-card">
+
+                <div class="wishlist-image">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+                </div>
+
+
+                <div class="wishlist-info">
+
+                    <span class="wishlist-category">
+                        ${product.category}
+                    </span>
+
+                    <h3>
+                        ${product.name}
+                    </h3>
+
+                    <div class="wishlist-price">
+                        ₹${product.price}
+                    </div>
+<div class="wishlist-buttons">
+
+    <button
+        class="cart-btn"
+        onclick="addWishlistToCart('${product.id}')">
+
+        🛒 Add to Cart
+
+    </button>
+
+    <button
+        class="buy-btn"
+        onclick="buyNowFromWishlist('${product.id}')">
+
+        ⚡ Buy Now
+
+    </button>
+
+    <button
+        class="remove-btn"
+        onclick="removeFromWishlist('${product.id}')">
+
+        Remove
+
+    </button>
+
+</div>
+
+
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+
+    html += '</div>';
+
+    container.innerHTML = html;
+}
+
+
+/* REMOVE */
+
+function removeFromWishlist(id) {
+
+    let wishlist =
+        JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    wishlist =
+        wishlist.filter(product => product.id !== id);
+
+    localStorage.setItem(
+        "wishlist",
+        JSON.stringify(wishlist)
+    );
+
+    displayWishlist();
+}
+
+
+/* ADD TO CART */
+
+function addWishlistToCart(id) {
+
+    const wishlist =
+        JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    const product =
+        wishlist.find(item => item.id === id);
+
+    if (!product) {
+        return;
+    }
+
+    let cart =
+        JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: product.name,
+        price: product.price,
+        image: product.image
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Product added to cart 🛒");
+}
+/* =========================================
+   BUY NOW FROM WISHLIST
+========================================= */
+
+function buyNowFromWishlist(id) {
+
+    const wishlist =
+        JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    const product =
+        wishlist.find(item => item.id === id);
+
+    if (!product) {
+        alert("Product not found!");
+        return;
+    }
+
+    // Save selected product for checkout
+    localStorage.setItem(
+        "buyNowProduct",
+        JSON.stringify(product)
+    );
+
+    // Go directly to checkout
+    window.location.href = "checkout.html";
+}
+
+
+/* LOAD */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    displayWishlist
+);
+
+</script>
+
+</body>
+</html>

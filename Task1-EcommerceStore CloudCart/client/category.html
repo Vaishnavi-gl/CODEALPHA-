@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudCart - Category</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #111;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background: #111827;
+            color: white;
+            padding: 20px 60px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+
+        /* =========================
+           CATEGORY HEADER
+        ========================= */
+
+        .category-header {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        .category-header h1 {
+            font-size: 42px;
+            margin: 0 0 10px;
+        }
+
+        .category-header p {
+            font-size: 18px;
+            color: #666;
+        }
+
+
+        /* =========================
+           PRODUCTS GRID
+        ========================= */
+
+        .products-grid {
+
+            width: 90%;
+            max-width: 1400px;
+
+            margin: 20px auto 60px;
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 30px;
+        }
+
+
+        /* =========================
+           PRODUCT CARD
+        ========================= */
+.product-card {
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+    transition: 0.3s;
+
+    position: relative;
+}
+
+        .product-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+/* =========================
+   WISHLIST BUTTON
+========================= */
+
+.wishlist-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: white;
+    color: #2563eb;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+
+    z-index: 10;
+
+    transition: 0.2s;
+}
+
+.wishlist-btn:hover {
+    transform: scale(1.1);
+    background: #2563eb;
+    color: white;
+}
+
+.wishlist-btn.active {
+    background: #2563eb;
+    color: white;
+}
+
+        /* =========================
+           PRODUCT IMAGE
+        ========================= */
+
+        .product-card img {
+
+            width: 100%;
+
+            height: 230px;
+
+            object-fit: contain;
+
+            border-radius: 10px;
+
+            background: #f8f8f8;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           PRODUCT NAME
+        ========================= */
+
+        .product-card h3 {
+
+            font-size: 21px;
+
+            margin: 10px 0;
+        }
+
+
+        /* =========================
+           PRICE
+        ========================= */
+
+        .price {
+
+            color: #1769ff;
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+            margin: 15px 0;
+        }
+
+
+        /* =========================
+           VIEW BUTTON
+        ========================= */
+
+        .view-btn {
+
+            display: inline-block;
+
+            background: #1769ff;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 12px 25px;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+        }
+
+        .view-btn:hover {
+
+            background: #0056d6;
+        }
+
+
+        /* =========================
+           NO PRODUCTS
+        ========================= */
+
+        .no-products {
+
+            text-align: center;
+
+            padding: 80px;
+
+            font-size: 22px;
+
+            color: #666;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width:1100px) {
+
+            .products-grid {
+
+                grid-template-columns: repeat(3,1fr);
+            }
+
+        }
+
+        @media(max-width:800px) {
+
+            .products-grid {
+
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 20px;
+
+                padding: 20px;
+            }
+
+        }
+
+        @media(max-width:500px) {
+
+            .products-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🛒 CloudCart
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="products.html">
+            Products
+        </a>
+
+        <a href="cart.html">
+            Cart
+        </a>
+
+        <a href="my-orders.html">
+            My Orders
+        </a>
+
+        <a href="login.html">
+            Login
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =========================
+     CATEGORY HEADER
+========================= -->
+
+<section class="category-header">
+
+    <h1 id="categoryTitle">
+        Products
+    </h1>
+
+    <p id="categoryDescription">
+        Explore our products
+    </p>
+
+</section>
+
+
+
+<!-- =========================
+     PRODUCTS
+========================= -->
+
+<div
+    class="products-grid"
+    id="productsGrid">
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   CATEGORY INFORMATION
+===================================================== */
+
+const categoryInfo = {
+
+    mobiles: {
+
+        title: "Mobiles",
+
+        description:
+            "Latest smartphones from popular brands"
+
+    },
+
+    laptops: {
+
+        title: "Laptops",
+
+        description:
+            "Powerful laptops for work, study and gaming"
+
+    },
+
+    headphones: {
+
+        title: "Headphones",
+
+        description:
+            "Wireless and premium headphones"
+
+    },
+
+   
+
+    cameras: {
+
+        title: "Cameras",
+
+        description:
+            "Capture your best moments with our cameras"
+
+    }
+
+};
+
+
+
+/* =====================================================
+   PRODUCT DATABASE
+===================================================== */
+
+const products = [
+
+    /* =================================================
+       MOBILES
+    ================================================= */
+/* ================= MOBILES ================= */
+
+
+{
+    id: "samsung-s25",
+    category: "mobiles",
+    name: "Samsung Galaxy S25",
+    price: 74999,
+    image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "oneplus13",
+    category: "mobiles",
+    name: "OnePlus 13",
+    price: 69999,
+    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "pixel9",
+    category: "mobiles",
+    name: "Google Pixel 9",
+    price: 64999,
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "xiaomi14",
+    category: "mobiles",
+    name: "Xiaomi 14",
+    price: 59999,
+    image: "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "vivo-v40",
+    category: "mobiles",
+    name: "Vivo V40",
+    price: 54999,
+    image: "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "iphone15",
+    category: "mobiles",
+    name: "iPhone 15",
+    price: 69999,
+    image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "samsung-s24",
+    category: "mobiles",
+    name: "Samsung Galaxy S24",
+    price: 64999,
+    image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "oneplus-12",
+    category: "mobiles",
+    name: "OnePlus 12",
+    price: 59999,
+    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "pixel-8",
+    category: "mobiles",
+    name: "Google Pixel 8",
+    price: 54999,
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+},
+{
+    id: "iphone14",
+    category: "mobiles",
+    name: "iPhone 14",
+    price: 59999,
+    image: "https://images.unsplash.com/photo-1603921326210-6edd2d60ca68?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "samsung-s23",
+    category: "mobiles",
+    name: "Samsung Galaxy S23",
+    price: 49999,
+    image: "https://images.unsplash.com/photo-1610945264803-c22b62d2a7b3?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "oneplus-11",
+    category: "mobiles",
+    name: "OnePlus 11",
+    price: 54999,
+    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "pixel-7",
+    category: "mobiles",
+    name: "Google Pixel 7",
+    price: 44999,
+    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "xiaomi-13",
+    category: "mobiles",
+    name: "Xiaomi 13",
+    price: 49999,
+    image: "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "vivo-x90",
+    category: "mobiles",
+    name: "Vivo X90",
+    price: 47999,
+    image: "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "oppo-reno-11",
+    category: "mobiles",
+    name: "OPPO Reno 11",
+    price: 32999,
+    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "realme-gt-5",
+    category: "mobiles",
+    name: "Realme GT 5",
+    price: 39999,
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "motorola-edge-40",
+    category: "mobiles",
+    name: "Motorola Edge 40",
+    price: 29999,
+    image: "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "nothing-phone-2a",
+    category: "mobiles",
+    name: "Nothing Phone 2a",
+    price: 27999,
+    image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80"
+},
+
+
+    /* =================================================
+       LAPTOPS
+    ================================================= */
+{
+    id: "hp-pavilion",
+    category: "laptops",
+    name: "HP Pavilion Laptop",
+    price: 54999,
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "hp-victus",
+    category: "laptops",
+    name: "HP Victus Gaming Laptop",
+    price: 74999,
+    image: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "hp-envy",
+    category: "laptops",
+    name: "HP Envy Laptop",
+    price: 89999,
+    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "dell-inspiron",
+    category: "laptops",
+    name: "Dell Inspiron",
+    price: 62999,
+    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80"
+},
+
+{
+    id: "acer-nitro-v",
+    category: "laptops",
+    name: "Acer Nitro V Gaming Laptop",
+    price: 74999,
+    image: "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "acer-swift-go",
+    category: "laptops",
+    name: "Acer Swift Go 14",
+    price: 69999,
+    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "lenovo-ideapad-5",
+    category: "laptops",
+    name: "Lenovo IdeaPad 5",
+    price: 57999,
+    image: "https://images.unsplash.com/photo-1602080858428-57174f9431cf?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "lenovo-legion-5",
+    category: "laptops",
+    name: "Lenovo Legion 5",
+    price: 99999,
+    image: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "lenovo-yoga-7",
+    category: "laptops",
+    name: "Lenovo Yoga 7",
+    price: 84999,
+    image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "dell-xps-13",
+    category: "laptops",
+    name: "Dell XPS 13",
+    price: 119999,
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "dell-g15",
+    category: "laptops",
+    name: "Dell G15 Gaming Laptop",
+    price: 89999,
+    image: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "dell-latitude",
+    category: "laptops",
+    name: "Dell Latitude 5440",
+    price: 79999,
+    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "hp-omen-16",
+    category: "laptops",
+    name: "HP Omen 16 Gaming Laptop",
+    price: 109999,
+    image: "https://images.unsplash.com/photo-1593642702749-b7d2a804fbcf?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "hp-elitebook",
+    category: "laptops",
+    name: "HP EliteBook 840",
+    price: 94999,
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "hp-15s",
+    category: "laptops",
+    name: "HP 15s Laptop",
+    price: 47999,
+    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "msi-katana",
+    category: "laptops",
+    name: "MSI Katana Gaming Laptop",
+    price: 89999,
+    image: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "msi-modern-14",
+    category: "laptops",
+    name: "MSI Modern 14",
+    price: 59999,
+    image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1000&q=80"
+},
+
+{
+    id: "samsung-galaxy-book",
+    category: "laptops",
+    name: "Samsung Galaxy Book 4",
+    price: 89999,
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80"
+}, 
+    
+
+
+
+   
+
+ /* =================================================
+   HEADPHONES
+================================================= */
+
+{
+    id: "sony-wh1000xm5",
+    category: "headphones",
+    name: "Sony WH-1000XM5",
+    price: 29999,
+    image:[
+     "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80"
+
+
+    ],
+    description: "Premium wireless noise cancelling headphones with excellent sound quality, powerful bass and a comfortable over-ear design.",
+
+    features: [
+        "Active Noise Cancellation",
+        "Wireless Bluetooth",
+        "Long battery life",
+        "Comfortable over-ear design"]
+},
+
+{
+    id: "sony-whch720n",
+    category: "headphones",
+    name: "Sony WH-CH720N",
+    price: 9999,
+    image: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80"
+],
+
+    description: "Lightweight wireless headphones offering noise cancellation, clear sound and comfortable everyday listening.",
+    features: [
+        "Digital Noise Cancellation",
+        "Bluetooth Wireless",
+        "Lightweight design",
+        "Long battery life"
+    ]},
+
+{
+    id: "boat-rockerz-550",
+    category: "headphones",
+    name: "boAt Rockerz 550",
+    price: 1999,
+    image: ["https://images.unsplash.com/photo-1577174881658-0f30ed549adc?auto=format&fit=crop&w=1000&q=80"
+],  
+    description: "Affordable wireless headphones with powerful bass and a comfortable over-ear design for everyday entertainment.",
+    features: [
+        "Wireless Bluetooth",
+        "Powerful Bass",
+        "Over-ear design",
+        "Long playback time"
+    ]},
+
+{
+    id: "boat-rockerz-450",
+    category: "headphones",
+    name: "boAt Rockerz 450",
+    price: 1499,
+    image: ["https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=80"
+], 
+description: "Lightweight wireless headphones designed for music, calls and comfortable everyday use.",
+    features: [
+        "Bluetooth Wireless",
+        "Lightweight design",
+        "Comfortable ear cushions",
+        "Built-in microphone"
+    ]
+},
+
+{
+    id: "jbl-tune-760nc",
+    category: "headphones",
+    name: "JBL Tune 760NC",
+    price: 5999,
+    image:[ "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80"
+],  
+description: "Wireless JBL headphones delivering powerful audio with active noise cancellation and comfortable listening.",
+    features: [
+        "Active Noise Cancellation",
+        "JBL Pure Bass Sound",
+        "Wireless Bluetooth",
+        "Comfortable foldable design"
+    ]},
+
+{
+    id: "jbl-live-660nc",
+    category: "headphones",
+    name: "JBL Live 660NC",
+    price: 8999,
+    image: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80"
+], 
+ description: "Premium JBL wireless headphones with noise cancellation, rich sound and a comfortable fit for long listening sessions.",
+    features: [
+        "Adaptive Noise Cancellation",
+        "JBL Signature Sound",
+        "Ambient Aware mode",
+        "Long battery life"
+    ]
+},
+
+{
+    id: "jbl-tune-510bt",
+    category: "headphones",
+    name: "JBL Tune 510BT",
+    price: 2999,
+    image:[ "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=80"
+], 
+description: "Compact Bluetooth headphones with JBL sound, comfortable fit and long battery life for everyday use.",
+    features: [
+        "JBL Pure Bass Sound",
+        "Bluetooth Wireless",
+        "Lightweight design",
+        "Long battery life"
+    ]
+},
+
+{
+    id: "apple-airpods-max",
+    category: "headphones",
+    name: "Apple AirPods Max",
+    price: 59999,
+    image: ["https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1000&q=80"
+], 
+ description: "Premium Apple over-ear headphones offering immersive sound, active noise cancellation and a luxurious comfortable design.",
+    features: [
+        "Active Noise Cancellation",
+        "Spatial Audio",
+        "Wireless Bluetooth",
+        "Premium over-ear design"
+    ]},
+
+{
+    id: "apple-airpods-pro",
+    category: "headphones",
+    name: "Apple AirPods Pro",
+    price: 24999,
+    image: ["https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=1000&q=80"
+], 
+description: "Compact wireless earbuds with active noise cancellation, immersive audio and a comfortable in-ear fit.",
+    features: [
+        "Active Noise Cancellation",
+        "Transparency Mode",
+        "Spatial Audio",
+        "Wireless Charging"
+    ]},
+
+{
+    id: "sennheiser-momentum-4",
+    category: "headphones",
+    name: "Sennheiser Momentum 4",
+    price: 29999,
+    image: ["https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=1000&q=80"
+],  description: "Premium wireless headphones delivering detailed sound, adaptive noise cancellation and excellent long-term comfort.",
+    features: [
+        "Adaptive Noise Cancellation",
+        "High-quality wireless audio",
+        "Long battery life",
+        "Comfortable over-ear design"
+    ]},
+
+{
+    id: "sennheiser-hd450bt",
+    category: "headphones",
+    name: "Sennheiser HD 450BT",
+    price: 9999,
+    image:[ "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=1000&q=80"
+], 
+description: "Wireless Bluetooth headphones with balanced sound, noise cancellation and a comfortable design for daily listening.",
+    features: [
+        "Active Noise Cancellation",
+        "Bluetooth Wireless",
+        "Detailed sound",
+        "Foldable design"
+    ]},
+
+{
+    id: "bose-qc45",
+    category: "headphones",
+    name: "Bose QuietComfort 45",
+    price: 24999,
+    image: ["https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=1000&q=80"
+], 
+description: "Comfortable Bose wireless headphones designed for excellent noise cancellation and clear, balanced audio.",
+    features: [
+        "Active Noise Cancellation",
+        "Quiet and Aware Modes",
+        "Bluetooth Wireless",
+        "Comfortable ear cushions"
+    ]},
+
+{
+    id: "bose-700",
+    category: "headphones",
+    name: "Bose Noise Cancelling 700",
+    price: 32999,
+    image: ["https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80"
+],  description: "Premium Bose headphones featuring advanced noise cancellation, clear calls and immersive wireless audio.",
+    features: [
+        "Adjustable Noise Cancellation",
+        "Clear voice pickup",
+        "Bluetooth Wireless",
+        "Touch controls"
+    ]},
+
+{
+    id: "oneplus-bullets",
+    category: "headphones",
+    name: "OnePlus Bullets Wireless Z2",
+    price: 1999,
+    image: ["https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=80"
+], description: "Wireless neckband headphones designed for everyday music and calls with powerful sound and a comfortable fit.",
+    features: [
+        "Wireless Bluetooth",
+        "Fast Charging",
+        "Environmental Noise Cancellation",
+        "Flexible neckband design"
+    ]},
+
+{
+    id: "realme-buds-wireless",
+    category: "headphones",
+    name: "Realme Buds Wireless 3",
+    price: 2499,
+    image: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80"
+],description: "Affordable wireless earphones offering powerful sound, comfortable wearing and reliable everyday performance.",
+    features: [
+        "Wireless Bluetooth",
+        "Active Noise Cancellation",
+        "Powerful Bass",
+        "Long battery life"
+    ] 
+},
+
+{
+    id: "skullcandy-crusher",
+    category: "headphones",
+    name: "Skullcandy Crusher Evo",
+    price: 13999,
+    image:[ "https://images.unsplash.com/photo-1577174881658-0f30ed549adc?auto=format&fit=crop&w=1000&q=80"
+], 
+ description: "Wireless headphones designed for powerful bass with a comfortable fit and immersive listening experience.",
+    features: [
+        "Adjustable Sensory Bass",
+        "Bluetooth Wireless",
+        "Powerful Bass",
+        "Long battery life"
+    ]
+},
+
+{
+    id: "soundcore-q45",
+    category: "headphones",
+    name: "Soundcore Space Q45",
+    price: 10999,
+    image: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80"
+],
+ description: "Wireless headphones with active noise cancellation, immersive sound and comfortable long-duration listening.",
+    features: [
+        "Adaptive Noise Cancellation",
+        "Hi-Res Audio",
+        "Bluetooth Wireless",
+        "Long battery life"
+    ]},
+
+{
+    id: "audio-technica-m50x",
+    category: "headphones",
+    name: "Audio-Technica ATH-M50x",
+    price: 14999,
+    image:[ "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=1000&q=80"
+],
+ description: "Professional studio headphones known for detailed, accurate audio and a durable over-ear design.",
+    features: [
+        "Professional Studio Sound",
+        "Over-ear design",
+        "Detachable cables",
+        "Excellent sound isolation"
+    ]},
+
+{
+    id: "beats-studio-pro",
+    category: "headphones",
+    name: "Beats Studio Pro",
+    price: 29999,
+    image: ["https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1000&q=80"
+],
+ description: "Premium wireless headphones with powerful sound, active noise cancellation and a stylish comfortable design.",
+    features: [
+        "Active Noise Cancellation",
+        "Transparency Mode",
+        "Wireless Bluetooth",
+        "USB-C Audio"
+    ]},
+
+{
+    id: "noise-headphones",
+    category: "headphones",
+    name: "Noise Wireless Headphones",
+    price: 1999,
+    image: ["https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80"
+],
+description: "Affordable wireless headphones designed for everyday entertainment with comfortable listening and reliable battery life.",
+    features: [
+        "Wireless Bluetooth",
+        "Noise Cancellation",
+        "Comfortable ear cushions",
+        "Long battery life"
+    ]},
+]
+
+
+/* =====================================================
+   GET CATEGORY FROM URL
+===================================================== */
+
+const urlParams = new URLSearchParams(window.location.search);
+
+const selectedCategory = urlParams.get("category");
+
+
+/* =====================================================
+   GET HTML ELEMENTS
+===================================================== */
+
+const categoryTitle =
+    document.getElementById("categoryTitle");
+
+const categoryDescription =
+    document.getElementById("categoryDescription");
+
+const productsGrid =
+    document.getElementById("productsGrid");
+
+
+/* =====================================================
+   CHECK CATEGORY
+===================================================== */
+
+if (!selectedCategory || !categoryInfo[selectedCategory]) {
+
+    categoryTitle.textContent = "Category Not Found";
+
+    categoryDescription.textContent =
+        "Please select a valid category.";
+
+    productsGrid.innerHTML =
+        '<p class="no-products">Please select a valid category.</p>';
+
+} else {
+
+    /* =================================================
+       SHOW CATEGORY INFORMATION
+    ================================================= */
+
+    categoryTitle.textContent =
+        categoryInfo[selectedCategory].title;
+
+    categoryDescription.textContent =
+        categoryInfo[selectedCategory].description;
+
+
+    /* =================================================
+       FILTER PRODUCTS
+    ================================================= */
+
+    const filteredProducts =
+        products.filter(function(product) {
+
+            return product.category === selectedCategory;
+
+        });
+
+
+    /* =================================================
+       CHECK IF PRODUCTS EXIST
+    ================================================= */
+
+    if (filteredProducts.length === 0) {
+
+        productsGrid.innerHTML =
+            '<p class="no-products">No products found.</p>';
+
+    } else {
+
+        /* =================================================
+           DISPLAY PRODUCTS
+        ================================================= */
+
+        productsGrid.innerHTML =
+            filteredProducts.map(function(product) {
+
+                const wishlist =
+                    JSON.parse(
+                        localStorage.getItem("wishlist")
+                    ) || [];
+
+                const isWishlisted =
+                    wishlist.some(function(item) {
+
+                        return item.id === product.id;
+
+                    });
+
+
+                return `
+                    <div class="product-card" onclick="viewProduct('Samsung Galaxy S25')">
+
+                        <button
+                            class="wishlist-btn ${isWishlisted ? "active" : ""}"
+                            onclick='toggleWishlist(${JSON.stringify(product)})'
+                            title="Add to Wishlist">
+
+                            ${isWishlisted ? "♥" : "♡"}
+
+                        </button>
+
+
+                        <img
+                            src="${
+                                Array.isArray(product.image)
+                                    ? product.image[0]
+                                    : product.image
+                            }"
+                            alt="${product.name}"
+                        >
+
+
+                        <h3>
+                            ${product.name}
+                        </h3>
+
+
+                        <p class="price">
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </p>
+
+
+                        <a
+                            class="view-btn"
+                            href="product.html?id=${product.id}">
+
+                            View Product
+
+                        </a>
+
+                    </div>
+                `;
+
+            }).join("");
+
+    }
+
+}
+
+</script>
+
+
+<!-- Main JavaScript -->
+<script src="js/script.js"></script>
+
+
+</body>
+</html>
